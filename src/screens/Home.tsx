@@ -27,7 +27,7 @@ export function Home({ go }: { go: Nav }) {
         <div className="hero-art"><HeroScene /></div>
         <div className="hero-text">
           <h1>和恐龙朋友<br />一起认字</h1>
-          <p>先开放 2 座岛 · 4 关 · 20 个字。先看图听一听，再帮小恐龙闯关，通关还能抽一张恐龙卡。</p>
+          <p>{ISLANDS.length} 座岛 · {LEVELS.length} 关 · {Object.keys(CHARS).length} 个字。先看图听一听，再帮小恐龙闯关，通关还能抽一张恐龙卡。</p>
           <button className="btn primary" onClick={() => (allDone ? go({ name: 'codex' }) : startLevel(nextLevel!.id))}>
             {allDone ? '去看恐龙图鉴' : save.completedLevels.length ? '继续冒险' : '开始冒险'}
           </button>
@@ -81,17 +81,7 @@ export function Home({ go }: { go: Nav }) {
           </h3>
           <div className="level-grid">
             {isl.levelIds.map((lid) => {
-              const lv = levelById(lid);
-              if (!lv) {
-                return (
-                  <div key={lid} className="level-card coming">
-                    <div className="lv-meta">第{lid}关 · 5个字</div>
-                    <div className="lv-title">敬请期待</div>
-                    <div className="lv-chars">？ ？ ？ ？ ？</div>
-                    <div className="lv-status"><LockIcon size={16} /> 新岛屿正在建造中</div>
-                  </div>
-                );
-              }
+              const lv = levelById(lid)!;
               const done = save.completedLevels.includes(lid);
               const unlocked = isLevelUnlocked(save, lid);
               return (

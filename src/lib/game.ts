@@ -112,17 +112,23 @@ export function rollRarity(allowed: Rarity[], rnd = Math.random): Rarity {
 
 /**
  * guaranteeNew: draw only among cards not yet owned (used for a level's first clear).
+ * minRarity: skip lower tiers while any eligible card at or above it is left (the finale's prize).
  * Otherwise any card can come up; duplicates convert to stars.
  */
-export function drawCard(owned: Record<string, number>, guaranteeNew: boolean, rnd = Math.random): DrawResult {
+export function drawCard(owned: Record<string, number>, guaranteeNew: boolean, rnd = Math.random, minRarity: Rarity = 'common'): DrawResult {
   const pool = guaranteeNew ? CARDS.filter((c) => !owned[c.id]) : CARDS;
   const usable = pool.length ? pool : CARDS;
-  const tiers = RARITY_ORDER.filter((r) => usable.some((c) => c.rarity === r));
+  const floor = RARITY_ORDER.indexOf(minRarity);
+  const premium = usable.filter((c) => RARITY_ORDER.indexOf(c.rarity) >= floor);
+  const candidates = premium.length ? premium : usable;
+  const tiers = RARITY_ORDER.filter((r) => candidates.some((c) => c.rarity === r));
   const tier = rollRarity(tiers, rnd);
-  const inTier = usable.filter((c) => c.rarity === tier);
+  const inTier = candidates.filter((c) => c.rarity === tier);
   const card = inTier[Math.floor(rnd() * inTier.length)];
   return { card, duplicate: !!owned[card.id] };
 }
 
+/** First clear of the last level always gives an epic-or-better new card. */
+export const FINALE_MIN_RARITY: Rarity = 'epic';
 export const DUPLICATE_STARS = 3;
 export const EXTRA_DRAW_COST = 10;

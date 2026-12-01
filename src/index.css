@@ -94,11 +94,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .level-card:active:not(:disabled) { transform: scale(0.97); }
 .level-card.done { background: var(--green-l); border-color: #b8dca2; }
 .level-card.next { border-color: var(--green); box-shadow: 0 0 0 4px rgba(47, 122, 85, 0.15), var(--shadow); }
-.level-card.locked, .level-card.coming { background: #f1efe6; color: #a6a89c; box-shadow: none; }
+.level-card.locked { background: #f1efe6; color: #a6a89c; box-shadow: none; }
 .lv-meta { font-size: 12px; color: var(--muted); }
 .lv-title { font-size: 18px; font-weight: 800; }
 .lv-chars { font-size: 24px; font-weight: 800; color: var(--green); letter-spacing: 6px; }
-.locked .lv-chars, .coming .lv-chars { color: #b8b9ae; }
+.locked .lv-chars { color: #b8b9ae; }
 .lv-status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: auto; }
 .level-card.next .lv-status { color: var(--green); font-weight: 800; }
 .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }

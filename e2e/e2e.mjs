@@ -22,9 +22,12 @@ await page.evaluate(() => localStorage.clear());
 await page.reload();
 await pause(1200);
 await page.screenshot({ path: `${SHOTS}/01-home-map.png` });
-assert.equal(await page.locator('.level-card.locked').count(), 3, 'levels 2-4 locked on first run');
-assert.equal(await page.locator('.level-card.coming').count(), 6, 'islands 3-5 show coming-soon cards');
-log('home: level 1 open, 2-4 locked, islands 3-5 coming soon');
+assert.equal(await page.locator('.level-card').count(), 10, 'all 10 levels on the map');
+assert.equal(await page.locator('.level-card.locked').count(), 9, 'levels 2-10 locked on first run');
+assert.equal(await page.locator('.level-card.coming').count(), 0, 'no coming-soon placeholders');
+assert.equal(await page.getByText('敬请期待').count(), 0);
+assert.equal(await page.locator('.island-node.locked').count(), 0, 'all five islands open');
+log('home: level 1 open, 2-10 locked, five islands, no placeholders');
 
 // Learn
 await page.getByText('大小与身体').first().click();
@@ -128,9 +131,9 @@ await page.reload();
 await pause(1200);
 const statText = await page.locator('.stats').innerText();
 assert.match(statText, /7[\s\S]*星星/);
-assert.match(statText, /1\/4/);
+assert.match(statText, /1\/10/);
 assert.match(statText, /1\/24/);
-assert.equal(await page.locator('.level-card.locked').count(), 2, 'level 2 unlocked after reload');
+assert.equal(await page.locator('.level-card.locked').count(), 8, 'level 2 unlocked after reload');
 assert.equal(await page.locator('.voice-system').count(), 1, 'voice setting persisted');
 await page.screenshot({ path: `${SHOTS}/08-after-reload.png` });
 log('reload: stars, completion, cards, unlock and voice persisted');

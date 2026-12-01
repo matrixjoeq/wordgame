@@ -169,6 +169,217 @@ const BigMouthHead = () => (
   </g>
 );
 
+const MASCOT_SIT: DinoLook = { ...MASCOT, pose: 'sit' };
+const BLADES = Array.from({ length: 40 }, (_, i) => ({ x: (i * 10.3) % 400, h: 60 + ((i * 37) % 70), lean: ((i * 13) % 20) - 10 }));
+const SKIN = '#ffd9b8';
+
+function starPath(cx: number, cy: number, r: number, inner = 0.45) {
+  const pts = Array.from({ length: 10 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rr = i % 2 ? r * inner : r;
+    return `${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`;
+  });
+  return `M${pts.join(' L')}Z`;
+}
+
+const Star = ({ x, y, r, fill = '#ffe27a' }: { x: number; y: number; r: number; fill?: string }) => <path d={starPath(x, y, r)} fill={fill} strokeLinejoin="round" />;
+
+const Heart = ({ x, y, s, fill = '#ef4b5f' }: { x: number; y: number; s: number; fill?: string }) => (
+  <path transform={`translate(${x} ${y}) scale(${s})`} d="M0 0.38 C-0.08 0.3 -0.5 0.02 -0.5 -0.28 C-0.5 -0.56 -0.18 -0.66 0 -0.4 C0.18 -0.66 0.5 -0.56 0.5 -0.28 C0.5 0.02 0.08 0.3 0 0.38Z" fill={fill} />
+);
+
+const Glow = ({ x, y, rx, ry = rx, c = '#fff6a8', o = 0.7 }: { x: number; y: number; rx: number; ry?: number; c?: string; o?: number }) => (
+  <g>
+    <ellipse cx={x} cy={y} rx={rx * 1.25} ry={ry * 1.25} fill={c} opacity={o * 0.4} />
+    <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={c} opacity={o} />
+  </g>
+);
+
+const Fish = ({ x, y, s = 1, c = '#ff9a3c', flip = false }: { x: number; y: number; s?: number; c?: string; flip?: boolean }) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+    <path d="M-22 0 L-38 -14 L-34 0 L-38 14 Z" fill={c} />
+    <ellipse cx={0} cy={0} rx={26} ry={15} fill={c} />
+    <path d="M-4 -14 Q4 -24 12 -13 Z" fill={c} />
+    <path d="M6 -12 Q-2 0 6 12" stroke="#fff" strokeWidth={2} fill="none" opacity={0.7} />
+    <circle cx={14} cy={-4} r={4.5} fill="#fff" />
+    <circle cx={15.5} cy={-4} r={2.5} fill={INK} />
+  </g>
+);
+
+const Bubbles = ({ pts }: { pts: [number, number, number][] }) => (
+  <g fill="#fff" fillOpacity={0.35} stroke="#fff" strokeWidth={2}>
+    {pts.map(([cx, cy, r]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />)}
+  </g>
+);
+
+const Scallop = ({ x, y, s = 1, c = '#ff9fa8', rot = 0 }: { x: number; y: number; s?: number; c?: string; rot?: number }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M-8 6 L-14 14 H14 L8 6 Z" fill={c} style={{ filter: 'brightness(0.9)' }} />
+    <path d="M0 8 L-26 -6 Q-28 -26 -14 -32 Q0 -38 14 -32 Q28 -26 26 -6 Z" fill={c} />
+    {[-20, -10, 0, 10, 20].map((dx) => <path key={dx} d={`M0 8 L${dx} -30`} stroke="#fff" strokeOpacity={0.7} strokeWidth={2.5} />)}
+  </g>
+);
+
+const Conch = ({ x, y, s = 1, rot = 0 }: { x: number; y: number; s?: number; rot?: number }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M-20 6 Q-24 -10 -8 -16 L26 -4 Q14 14 -20 6Z" fill="#f6c27a" />
+    <path d="M-20 6 Q-30 -4 -22 -14 Q-12 -22 -4 -12 Q-2 -2 -12 -2" stroke="#d98a3a" strokeWidth={3} fill="none" />
+    <path d="M-2 -12 L4 6 M8 -9 L12 6 M16 -6 L18 4" stroke="#fff" strokeOpacity={0.7} strokeWidth={2} />
+  </g>
+);
+
+const Rock = ({ x, y, rx, ry, c = '#9aa3ab' }: { x: number; y: number; rx: number; ry: number; c?: string }) => (
+  <g>
+    <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={c} />
+    <ellipse cx={x - rx * 0.25} cy={y - ry * 0.35} rx={rx * 0.45} ry={ry * 0.28} fill="#fff" opacity={0.25} />
+    <path d={`M${x - rx * 0.9} ${y + ry * 0.3} Q${x} ${y + ry * 1.05} ${x + rx * 0.9} ${y + ry * 0.3}`} stroke={INK} strokeOpacity={0.15} strokeWidth={3} fill="none" />
+  </g>
+);
+
+const Snowflake = ({ x, y, r = 8 }: { x: number; y: number; r?: number }) => (
+  <g transform={`translate(${x} ${y})`} stroke="#fff" strokeWidth={2.6} strokeLinecap="round" fill="#fff">
+    {[0, 60, 120].map((a) => <path key={a} d={`M${-r} 0 H${r}`} transform={`rotate(${a})`} />)}
+    <circle r={r * 0.3} stroke="none" />
+  </g>
+);
+
+const IceCube = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round">
+    <path d="M-26 -14 L0 -26 L26 -14 L0 -2 Z" fill="#e4f8ff" />
+    <path d="M-26 -14 L0 -2 V30 L-26 18 Z" fill="#9edcf5" />
+    <path d="M26 -14 L0 -2 V30 L26 18 Z" fill="#7cc8ec" />
+    <path d="M-26 -14 L0 -26 L26 -14 L26 18 L0 30 L-26 18 Z M0 -2 V30" stroke="#fff" strokeWidth={2.5} fill="none" />
+    <path d="M-18 0 L-10 4 M-18 8 L-14 10" stroke="#fff" strokeWidth={3} strokeLinecap="round" />
+  </g>
+);
+
+const Penguin = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <ellipse cx={-10} cy={0} rx={12} ry={5} fill="#f29a2a" />
+    <ellipse cx={10} cy={0} rx={12} ry={5} fill="#f29a2a" />
+    <ellipse cx={0} cy={-46} rx={26} ry={44} fill="#2f3a4a" />
+    <ellipse cx={0} cy={-38} rx={17} ry={34} fill="#fff" />
+    <path d="M-24 -60 L-30 -24 M24 -60 L30 -24" stroke="#2f3a4a" strokeWidth={9} strokeLinecap="round" />
+    <circle cx={-7} cy={-74} r={3.5} fill="#fff" />
+    <circle cx={7} cy={-74} r={3.5} fill="#fff" />
+    <circle cx={-7} cy={-74} r={2} fill={INK} />
+    <circle cx={7} cy={-74} r={2} fill={INK} />
+    <path d="M-6 -66 L6 -66 L0 -58 Z" fill="#f29a2a" />
+  </g>
+);
+
+const Leaf = ({ x, y, s = 1, rot = 0, c = '#6cbc5a' }: { x: number; y: number; s?: number; rot?: number; c?: string }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M-16 0 Q0 -12 16 0 Q0 12 -16 0Z" fill={c} />
+    <path d="M-14 0 H14" stroke="#fff" strokeOpacity={0.6} strokeWidth={1.5} />
+  </g>
+);
+
+const Bird = ({ x, y, s = 1, c = '#4a9ae8', flip = false }: { x: number; y: number; s?: number; c?: string; flip?: boolean }) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+    <path d="M-20 -2 L-38 -10 L-34 4 Z" fill={c} style={{ filter: 'brightness(0.85)' }} />
+    <ellipse cx={-4} cy={0} rx={22} ry={16} fill={c} />
+    <ellipse cx={0} cy={6} rx={12} ry={9} fill="#ffe9a8" />
+    <circle cx={14} cy={-14} r={12} fill={c} />
+    <path d="M24 -16 L36 -12 L24 -8 Z" fill="#f2a72a" />
+    <circle cx={17} cy={-17} r={3} fill={INK} />
+    <path d="M-16 -4 Q-4 -18 8 -4 Q-4 4 -16 -4Z" fill={c} style={{ filter: 'brightness(0.8)' }} />
+    <path d="M-6 16 V24 M4 16 V24" stroke="#f2a72a" strokeWidth={3} strokeLinecap="round" />
+  </g>
+);
+
+const Horse = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => {
+  const c = '#c07a3e';
+  const dark = '#7a4a26';
+  const leg = (d: string, k = 1) => (
+    <g style={{ filter: `brightness(${k})` }}>
+      <path d={d} stroke={c} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M-62 -8 Q-96 -14 -112 10 Q-92 0 -84 20 Q-80 4 -62 4Z" fill={dark} />
+      {leg('M-44 10 L-74 30 L-96 26', 0.85)}
+      {leg('M40 10 L66 30 L92 22', 0.85)}
+      <ellipse cx={0} cy={-4} rx={64} ry={28} fill={c} />
+      {leg('M-36 12 L-60 40 L-84 44')}
+      {leg('M30 14 L58 40 L84 36')}
+      {[[-96, 26], [92, 22], [-84, 44], [84, 36]].map(([hx, hy]) => <circle key={hx} cx={hx} cy={hy} r={8} fill={dark} />)}
+      <path d="M34 -16 L64 -62 L86 -54 L60 8 Z" fill={c} />
+      <ellipse cx={92} cy={-52} rx={28} ry={15} fill={c} transform="rotate(32 92 -52)" />
+      <ellipse cx={108} cy={-38} rx={10} ry={8} fill="#a86630" />
+      <path d="M68 -70 L72 -88 L80 -68 Z" fill={c} />
+      <path d="M66 -66 Q40 -60 30 -30 Q22 -40 14 -24 Q12 -40 34 -52 Q24 -56 18 -48 Q30 -72 66 -66Z" fill={dark} />
+      <circle cx={88} cy={-58} r={4} fill={INK} />
+      <circle cx={89} cy={-59.5} r={1.4} fill="#fff" />
+    </g>
+  );
+};
+
+const Goat = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {[-34, -18, 18, 34].map((lx, i) => <rect key={lx} x={lx - 4} y={10} width={8} height={36} rx={4} fill={i % 2 ? '#6f6a64' : '#8a847c'} />)}
+    {[[-40, -8], [-24, -18], [-6, -22], [12, -20], [30, -14], [42, -2], [30, 10], [10, 14], [-10, 14], [-30, 10], [-44, 4]].map(([cx, cy]) => (
+      <circle key={`${cx}${cy}`} cx={cx} cy={cy} r={15} fill="#fff" stroke="#e4e0d8" strokeWidth={2} />
+    ))}
+    <ellipse cx={0} cy={-2} rx={40} ry={18} fill="#fff" />
+    <path d="M44 -14 L58 -40 L74 -32 L60 -6 Z" fill="#f4f0e8" />
+    <ellipse cx={70} cy={-38} rx={20} ry={13} fill="#f4f0e8" transform="rotate(30 70 -38)" />
+    <path d="M64 -46 Q52 -76 76 -74 Q90 -70 84 -56" stroke="#a8784a" strokeWidth={7} fill="none" strokeLinecap="round" />
+    <path d="M82 -24 Q84 -12 78 -6 Q76 -16 74 -24Z" fill="#e4e0d8" />
+    <ellipse cx={56} cy={-46} rx={9} ry={4} fill="#e4dcd0" transform="rotate(-30 56 -46)" />
+    <circle cx={72} cy={-42} r={3.4} fill={INK} />
+  </g>
+);
+
+const Seal = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-86 10 L-110 -6 L-104 14 L-112 30 Z" fill="#7d8a9b" />
+    <path d="M-90 16 Q-60 -26 10 -24 Q40 -20 46 -50 L80 -44 Q80 0 40 26 Q-20 40 -90 16Z" fill="#94a2b4" />
+    <path d="M-60 22 Q-10 34 30 18" stroke="#c4cfdc" strokeWidth={10} fill="none" strokeLinecap="round" />
+    <ellipse cx={10} cy={24} rx={18} ry={8} fill="#7d8a9b" transform="rotate(25 10 24)" />
+    <circle cx={64} cy={-58} r={30} fill="#94a2b4" />
+    <circle cx={58} cy={-68} r={7} fill={INK} />
+    <circle cx={60} cy={-70} r={2.2} fill="#fff" />
+    <circle cx={78} cy={-70} r={6} fill={INK} />
+    <circle cx={79.5} cy={-71.5} r={2} fill="#fff" />
+  </g>
+);
+
+const Hat = ({ x, y, rot = 0 }: { x: number; y: number; rot?: number }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <ellipse cx={0} cy={0} rx={30} ry={8} fill="#f2cc6a" />
+    <path d="M-16 0 Q-16 -24 0 -24 Q16 -24 16 0Z" fill="#f2cc6a" />
+    <path d="M-16 -6 H16" stroke="#e8574f" strokeWidth={5} />
+  </g>
+);
+
+const SoccerBall = ({ x, y, r }: { x: number; y: number; r: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r={r} fill="#fff" stroke={INK} strokeWidth={2.5} />
+    <path d={`M${[0, 1, 2, 3, 4].map((i) => `${(r * 0.42 * Math.sin((i * 2 * Math.PI) / 5)).toFixed(1)} ${(-r * 0.42 * Math.cos((i * 2 * Math.PI) / 5)).toFixed(1)}`).join(' L')}Z`} fill={INK} />
+    {[0, 72, 144, 216, 288].map((a) => <path key={a} d={`M0 ${-r * 0.42} V${-r}`} transform={`rotate(${a})`} stroke={INK} strokeWidth={2.5} />)}
+  </g>
+);
+
+const Footprint = ({ x, y, rot = 0, c = '#6a8a4a' }: { x: number; y: number; rot?: number; c?: string }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`} fill={c} opacity={0.55}>
+    <ellipse cx={0} cy={4} rx={7} ry={5} />
+    {[-7, 0, 7].map((dx) => <ellipse key={dx} cx={dx} cy={-5} rx={2.6} ry={4} transform={`rotate(${dx * 2} ${dx} -5)`} />)}
+  </g>
+);
+
+/** An open hand with five spread fingers. */
+const OpenHand = ({ x, y, s = 1, c = SKIN }: { x: number; y: number; s?: number; c?: string }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} fill={c} stroke={INK} strokeWidth={3} strokeLinejoin="round">
+    {[[-30, -34, -32], [-12, -50, -12], [6, -54, 6], [22, -46, 22], [34, -10, 60]].map(([fx, fy, rot]) => (
+      <rect key={fx} x={fx - 7} y={fy - 4} width={14} height={40} rx={7} transform={`rotate(${rot} ${fx} ${fy + 16})`} />
+    ))}
+    <rect x={-32} y={-18} width={58} height={56} rx={22} />
+    <rect x={-20} y={30} width={34} height={30} rx={8} />
+  </g>
+);
+
 const SCENES: Record<string, () => ReactNode> = {
   da: () => (
     <Frame>
@@ -415,6 +626,453 @@ const SCENES: Record<string, () => ReactNode> = {
         <path d="M-40 -26 h80 a12 12 0 0 1 12 12 v28 a12 12 0 0 1 -12 12 h-48 l-14 14 l2 -14 h-20 a12 12 0 0 1 -12 -12 v-28 a12 12 0 0 1 12 -12z" fill="#fff" />
         <Emoji x={0} y={0} size={30}>👋</Emoji>
       </g>
+    </Frame>
+  ),
+
+  tou: () => (
+    <Frame sky={['#ffd9b0', '#fff3e0']}>
+      <Glow x={236} y={118} rx={62} ry={54} />
+      <DinoG look={{ ...MASCOT, features: ['bigHead'] }} x={200} y={150} />
+      <circle cx={228} cy={60} r={17} fill="#e8574f" />
+      <path d="M228 44 q2 -10 10 -12" stroke="#7a4a26" strokeWidth={3} fill="none" strokeLinecap="round" />
+      <Leaf x={242} y={38} s={0.6} rot={-20} />
+      {[150, 322].map((ax) => (
+        <g key={ax} stroke="#e07a2a" strokeWidth={4} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d={`M${ax} 92 Q${ax + (ax < 200 ? -12 : 12)} 118 ${ax} 144`} />
+          <path d={`M${ax - 7} 99 L${ax} 92 L${ax + 7} 98 M${ax - 7} 137 L${ax} 144 L${ax + 7} 138`} />
+        </g>
+      ))}
+    </Frame>
+  ),
+  er3: () => (
+    <Frame sky={['#ffe4c4', '#fff6ea']} ground={null}>
+      <path d="M200 -10 Q420 -20 430 130 Q440 280 260 280 L210 280 Q200 120 200 -10Z" fill={SKIN} />
+      <path d="M200 -10 Q420 -20 430 60 Q360 20 300 30 Q240 40 210 20Z" fill="#5a3a2a" />
+      <Glow x={292} y={140} rx={66} ry={84} />
+      <path d="M262 74 Q320 50 344 100 Q362 146 330 182 Q314 200 312 222 Q306 246 282 242 Q262 238 266 214" fill="#f6c4a0" stroke="#d98f6a" strokeWidth={5} strokeLinejoin="round" />
+      <path d="M284 96 Q326 88 328 132 Q328 162 306 176 Q296 184 296 200" stroke="#d98f6a" strokeWidth={6} fill="none" strokeLinecap="round" />
+      <ellipse cx={288} cy={146} rx={12} ry={16} fill="#c97a58" />
+      {[[70, 70, -12], [120, 120, 8], [56, 170, -6], [170, 80, 10]].map(([nx, ny, rot]) => (
+        <g key={nx} transform={`translate(${nx} ${ny}) rotate(${rot})`} fill="#7b5cd6">
+          <ellipse cx={0} cy={0} rx={10} ry={8} transform="rotate(-20)" />
+          <rect x={7} y={-38} width={4} height={38} />
+          <path d="M11 -38 q14 6 12 22 q-4 -10 -12 -12Z" />
+        </g>
+      ))}
+      <path d="M90 140 Q170 150 250 146" stroke="#7b5cd6" strokeWidth={3} strokeDasharray="4 8" fill="none" strokeLinecap="round" />
+      <path d="M216 120 q12 26 0 52 M234 108 q18 38 0 76" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />
+    </Frame>
+  ),
+  ya: () => (
+    <Frame sky={['#cdeffd', '#f2fbff']} ground={null}>
+      <ellipse cx={200} cy={180} rx={200} ry={150} fill="#7cc576" />
+      <ellipse cx={110} cy={56} rx={30} ry={30} fill="#fff" />
+      <path d="M92 58 q18 -18 36 0" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <ellipse cx={290} cy={56} rx={30} ry={30} fill="#fff" />
+      <path d="M272 58 q18 -18 36 0" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <rect x={96} y={96} width={208} height={150} rx={50} fill="#8a2f3a" />
+      <ellipse cx={200} cy={222} rx={70} ry={22} fill="#e8798a" />
+      {[112, 148, 184, 220, 256].map((tx) => <rect key={tx} x={tx} y={96} width={32} height={40} rx={8} fill="#fff" stroke="#e0e8ee" strokeWidth={2} />)}
+      {[130, 168, 206, 244].map((tx) => <rect key={tx} x={tx} y={204} width={28} height={36} rx={8} fill="#fff" stroke="#e0e8ee" strokeWidth={2} />)}
+      <g transform="translate(300 160) rotate(-18)">
+        <rect x={0} y={-9} width={120} height={18} rx={9} fill="#4a86c8" />
+        <rect x={-36} y={-10} width={40} height={14} rx={4} fill="#4a86c8" />
+        {[-32, -24, -16, -8].map((bx) => <rect key={bx} x={bx} y={-28} width={6} height={20} rx={2} fill="#fff" />)}
+      </g>
+      <Bubbles pts={[[268, 126, 10], [286, 112, 7], [254, 108, 6], [276, 146, 6], [300, 128, 8]]} />
+      <Sparkles pts={[[166, 110], [236, 214]]} />
+    </Frame>
+  ),
+  zu: () => (
+    <Frame>
+      <g stroke="#fff" strokeWidth={4} fill="none">
+        <path d="M330 220 V150 H392 V220" />
+        <path d="M340 150 V220 M352 150 V220 M364 150 V220 M376 150 V220 M330 170 H392 M330 190 H392" strokeWidth={1.5} opacity={0.8} />
+      </g>
+      {[[40, 236, 80], [70, 226, 100], [100, 236, 80]].map(([fx, fy, rot]) => <Footprint key={fx} x={fx} y={fy} rot={rot} />)}
+      <Glow x={222} y={196} rx={30} ry={22} />
+      <DinoG look={{ ...BLUE, pose: 'kick' }} x={170} y={140} scale={0.9} />
+      <SoccerBall x={266} y={196} r={20} />
+      <path d="M294 186 h22 M296 198 h28 M294 210 h20" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+    </Frame>
+  ),
+  xin: () => (
+    <Frame sky={['#ffd6e6', '#fff4f0']}>
+      <DinoG look={PINK_MOM} x={186} y={112} scale={0.95} />
+      <Heart x={204} y={184} s={108} />
+      <path d="M172 164 q10 -14 22 -8" stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.7} />
+      {[154, 254].map((hx) => <ellipse key={hx} cx={hx} cy={170} rx={14} ry={10} fill={PINK_MOM.color} stroke={INK} strokeOpacity={0.2} strokeWidth={2} />)}
+      <Heart x={70} y={70} s={34} fill="#ff8fa3" />
+      <Heart x={330} y={56} s={40} fill="#ff8fa3" />
+      <Heart x={350} y={150} s={24} fill="#ffb3c2" />
+      <Heart x={50} y={160} s={26} fill="#ffb3c2" />
+    </Frame>
+  ),
+
+  yu3: () => (
+    <Frame sky={['#7d8ca3', '#c9d3df']} ground="#7fae6a">
+      <Cloud x={90} y={40} s={1.6} fill="#5f6b80" />
+      <Cloud x={250} y={30} s={1.8} fill="#6b778c" />
+      <Cloud x={370} y={48} s={1.2} fill="#5f6b80" />
+      {[...Array(44)].map((_, i) => {
+        const rx = 10 + ((i * 53) % 384);
+        const ry = 66 + ((i * 37) % 140);
+        return rx > 166 && rx < 350 && ry > 90 ? null : <path key={i} d={`M${rx} ${ry} q-6 13 0 18 q6 -5 0 -18Z`} fill="#d6eeff" stroke="#6fb4e8" strokeWidth={1.5} />;
+      })}
+      <g>
+        <path d="M258 160 V96" stroke="#4f9a4a" strokeWidth={6} strokeLinecap="round" />
+        <path d="M170 104 Q256 30 344 104 Q300 92 258 100 Q216 92 170 104Z" fill="#5fae4f" />
+        <path d="M258 52 V100 M258 70 L222 90 M258 70 L294 90" stroke="#4a8a3e" strokeWidth={3} fill="none" />
+      </g>
+      <DinoG look={GREEN} x={250} y={170} scale={0.6} />
+      {[[80, 228], [340, 232], [180, 240]].map(([px, py]) => (
+        <g key={px}>
+          <ellipse cx={px} cy={py} rx={34} ry={8} fill="#8fc8f0" />
+          <ellipse cx={px} cy={py} rx={18} ry={4} fill="none" stroke="#fff" strokeWidth={2} />
+        </g>
+      ))}
+    </Frame>
+  ),
+  feng: () => (
+    <Frame sky={['#8fd0f8', '#eef8ff']}>
+      {[[40, 60], [20, 120], [60, 170]].map(([wx, wy]) => (
+        <path key={wy} d={`M${wx} ${wy} q60 -24 120 0 t120 0 q20 10 8 22 q-12 6 -16 -6`} stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.95} />
+      ))}
+      <g transform="translate(90 120)">
+        <path d="M0 0 V100" stroke="#a0703f" strokeWidth={6} />
+        {[0, 90, 180, 270].map((a, i) => (
+          <path key={a} d="M0 0 L0 -44 Q22 -30 0 0Z" fill={['#e8574f', '#ffc93c', '#4a86c8', '#5fae4f'][i]} transform={`rotate(${a + 20})`} />
+        ))}
+        <circle r={6} fill="#fff" />
+        <path d="M-56 -20 a58 58 0 0 1 30 -36 M56 20 a58 58 0 0 1 -30 36" stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" />
+      </g>
+      <Leaf x={190} y={50} rot={-10} />
+      <Leaf x={300} y={110} s={0.9} rot={20} c="#8fca6a" />
+      <Leaf x={220} y={150} s={0.8} rot={-30} c="#f2b84a" />
+      <Leaf x={360} y={170} s={0.8} rot={10} />
+      <DinoG look={GREEN} x={260} y={180} scale={0.55} />
+      <path d="M290 132 Q300 90 330 70" stroke="#fff" strokeWidth={3} strokeDasharray="5 7" fill="none" />
+      <Hat x={342} y={58} rot={30} />
+    </Frame>
+  ),
+  hua: () => (
+    <Frame sky={['#bfe6ff', '#fff6e0']} ground="#9bd47a">
+      <path d="M0 150 Q120 110 260 140 T400 130 V260 H0Z" fill="#8fca6a" />
+      {[...Array(36)].map((_, i) => {
+        const fx = 12 + ((i * 47) % 380);
+        const fy = 150 + ((i * 29) % 100);
+        return <Flower key={i} x={fx} y={fy} c={['#ff8fa3', '#ffd34d', '#b27be0', '#ff7a5c', '#fff'][i % 5]} />;
+      })}
+      <BigFlower x={230} y={240} />
+      <DinoG look={MASCOT} x={130} y={140} scale={0.7} />
+      <path d="M200 92 q8 -6 14 0 M204 80 q10 -8 18 0" stroke="#e07a2a" strokeWidth={3} fill="none" strokeLinecap="round" />
+    </Frame>
+  ),
+  niao: () => (
+    <Frame sky={['#bfe6ff', '#fdf6e3']}>
+      <path d="M-10 70 Q80 60 150 82" stroke="#a0703f" strokeWidth={12} fill="none" strokeLinecap="round" />
+      <Leaf x={40} y={56} rot={-30} c="#5fae4f" />
+      <Leaf x={140} y={66} rot={-40} c="#5fae4f" />
+      <g transform="translate(90 74)">
+        <path d="M-40 -6 Q-36 22 0 24 Q36 22 40 -6Z" fill="#b88a5a" />
+        <path d="M-38 0 Q0 12 38 0 M-34 10 Q0 20 34 10" stroke="#8a5a32" strokeWidth={2.5} fill="none" />
+        {[-18, 16].map((cx) => (
+          <g key={cx}>
+            <circle cx={cx} cy={-12} r={11} fill="#ffd34d" />
+            <path d={`M${cx - 6} -24 L${cx} -36 L${cx + 6} -24 Z`} fill="#f29a2a" />
+            <circle cx={cx - 4} cy={-14} r={2} fill={INK} />
+          </g>
+        ))}
+      </g>
+      <DinoG look={BLUE} x={270} y={170} scale={0.72} />
+      <Bird x={286} y={106} s={1.2} c="#e8574f" />
+    </Frame>
+  ),
+  chong: () => (
+    <Frame sky={['#d7f2d0', '#f6fbe8']}>
+      <g transform="translate(170 190) rotate(-8)">
+        <path d="M-150 0 Q-40 -110 150 -10 Q-20 90 -150 0Z" fill="#6cbc5a" />
+        <path d="M-150 0 Q0 -20 150 -10 M-80 -6 L-40 -50 M-20 -12 L20 -58 M40 -12 L80 -44 M-60 -4 L-30 30 M10 -12 L40 26" stroke="#4f9a4a" strokeWidth={3} fill="none" />
+      </g>
+      <g>
+        {[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={90 + i * 24} cy={160 - Math.sin(i * 0.9) * 10} r={16} fill={i % 2 ? '#8ad45a' : '#a0e070'} stroke="#5a9a3a" strokeWidth={2} />)}
+        <circle cx={226} cy={150} r={20} fill="#a0e070" stroke="#5a9a3a" strokeWidth={2} />
+        <circle cx={232} cy={144} r={4} fill={INK} />
+        <path d="M222 132 q-4 -16 -12 -18 M234 132 q4 -16 14 -16" stroke={INK} strokeWidth={2.5} fill="none" strokeLinecap="round" />
+        <path d="M226 160 q6 4 12 0" stroke={INK} strokeWidth={2} fill="none" strokeLinecap="round" />
+      </g>
+      <g transform="translate(110 210)">
+        <ellipse cx={0} cy={0} rx={16} ry={13} fill="#e8463c" />
+        <path d="M0 -13 V13" stroke={INK} strokeWidth={2} />
+        <circle cx={0} cy={-14} r={7} fill={INK} />
+        {[[-7, -4], [7, -4], [-8, 6], [8, 6]].map(([sx, sy]) => <circle key={`${sx}${sy}`} cx={sx} cy={sy} r={3} fill={INK} />)}
+      </g>
+      <DinoG look={MASCOT} x={330} y={170} scale={0.6} flip />
+      <g>
+        <circle cx={226} cy={152} r={44} fill="#fff" opacity={0.2} />
+        <circle cx={226} cy={152} r={44} fill="none" stroke="#8a5a32" strokeWidth={7} />
+        <path d="M258 182 L290 168" stroke="#8a5a32" strokeWidth={12} strokeLinecap="round" />
+      </g>
+    </Frame>
+  ),
+
+  xue: () => (
+    <Frame sky={['#9fb4d4', '#dfe8f5']} ground="#f4f8ff">
+      {[...Array(24)].map((_, i) => <Snowflake key={i} x={14 + ((i * 97) % 376)} y={12 + ((i * 71) % 176)} r={7 + (i % 3) * 2} />)}
+      <g transform="translate(110 0)">
+        <circle cx={0} cy={196} r={36} fill="#fff" stroke="#d8e4f2" strokeWidth={2} />
+        <circle cx={0} cy={140} r={26} fill="#fff" stroke="#d8e4f2" strokeWidth={2} />
+        <circle cx={-9} cy={134} r={3.5} fill={INK} />
+        <circle cx={9} cy={134} r={3.5} fill={INK} />
+        <path d="M0 142 L22 146 L0 148Z" fill="#f29a2a" />
+        <path d="M-24 160 Q0 172 24 160" stroke="#e8574f" strokeWidth={9} fill="none" strokeLinecap="round" />
+        <path d="M-34 190 L-64 166 M34 190 L64 168" stroke="#8a5a32" strokeWidth={4} strokeLinecap="round" />
+        {[186, 204].map((by) => <circle key={by} cx={0} cy={by} r={4} fill="#4a86c8" />)}
+      </g>
+      <DinoG look={{ ...MASCOT, mouth: 'open' }} x={282} y={160} scale={0.75} />
+      <ellipse cx={318} cy={152} rx={6} ry={8} fill="#ff8fa3" />
+    </Frame>
+  ),
+  bing: () => (
+    <Frame sky={['#8fd0f8', '#eef8ff']} ground="#cfe6f2">
+      <Sun x={350} y={46} r={22} />
+      <ellipse cx={200} cy={226} rx={210} ry={44} fill="#a8e2f8" />
+      <path d="M40 220 L90 230 L120 214 M260 232 L300 222 L340 236" stroke="#fff" strokeWidth={3} fill="none" opacity={0.9} />
+      <path d="M60 240 h60 M250 214 h50" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
+      <IceCube x={70} y={150} s={1.4} />
+      <IceCube x={130} y={176} s={1} />
+      <IceCube x={340} y={166} s={1.2} />
+      <Sparkles pts={[[54, 112], [118, 150], [360, 128]]} />
+      <DinoG look={GREEN} x={226} y={150} scale={0.6} />
+      <path d="M162 196 h-30 M166 208 h-40" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+    </Frame>
+  ),
+  yu2: () => (
+    <Frame sky={['#bfe6ff', '#f2fbff']} ground={null}>
+      <path d="M0 86 Q100 76 200 88 T400 82 V260 H0Z" fill="#4fb0e0" />
+      <path d="M0 140 Q100 130 200 142 T400 136 V260 H0Z" fill="#3a9ad0" opacity={0.6} />
+      <path d="M0 86 Q40 60 90 70 L120 86Z" fill="#a8d98a" />
+      <DinoG look={MASCOT} x={50} y={50} scale={0.38} />
+      <Fish x={150} y={150} s={1.3} />
+      <Fish x={280} y={120} s={1.1} c="#ffd34d" flip />
+      <Fish x={250} y={210} s={1} c="#ff8fa3" />
+      <Bubbles pts={[[192, 130, 6], [200, 112, 5], [206, 96, 4], [240, 104, 5], [236, 88, 3.5], [292, 190, 5], [300, 172, 4]]} />
+      {[60, 340].map((wx) => <path key={wx} d={`M${wx} 260 q-10 -30 0 -50 q10 -20 0 -40`} stroke="#3a8a5a" strokeWidth={6} fill="none" strokeLinecap="round" />)}
+    </Frame>
+  ),
+  bei: () => (
+    <Frame sky={['#bfe6ff', '#fff6e0']} ground={null}>
+      <path d="M0 96 H400 V140 H0Z" fill="#4fb0e0" />
+      <path d="M0 132 Q50 122 100 132 T200 132 T300 132 T400 132 V260 H0Z" fill="#f6dba0" />
+      <path d="M0 132 Q50 122 100 132 T200 132 T300 132 T400 132" stroke="#fff" strokeWidth={5} fill="none" />
+      <Scallop x={70} y={210} s={1.3} />
+      <Scallop x={170} y={236} s={1} c="#ffb86a" rot={-15} />
+      <Conch x={340} y={224} s={1.4} rot={-10} />
+      <Scallop x={380} y={170} s={0.8} c="#c8a2e8" rot={20} />
+      <Conch x={40} y={160} s={0.9} rot={20} />
+      <DinoG look={BLUE} x={250} y={160} scale={0.65} />
+      <Scallop x={296} y={142} s={1.3} c="#ff9fa8" rot={10} />
+      <Sparkles pts={[[300, 98], [96, 182]]} />
+    </Frame>
+  ),
+  shi: () => (
+    <Frame sky={['#bfe6ff', '#f2fbff']} ground={null}>
+      <path d="M0 110 H400 V150 H0Z" fill="#4fb0e0" />
+      <path d="M0 146 Q200 130 400 148 V260 H0Z" fill="#c9c2b0" />
+      <Rock x={140} y={228} rx={70} ry={26} c="#8c959e" />
+      <Rock x={140} y={186} rx={54} ry={22} c="#9aa3ab" />
+      <Rock x={140} y={150} rx={40} ry={18} c="#a9b1b8" />
+      <Rock x={140} y={120} rx={26} ry={14} c="#b6bdc3" />
+      <Rock x={40} y={236} rx={30} ry={16} c="#9aa3ab" />
+      <Rock x={350} y={232} rx={40} ry={20} c="#8c959e" />
+      <Rock x={380} y={190} rx={22} ry={12} />
+      <DinoG look={MASCOT} x={262} y={172} scale={0.62} flip />
+      <Rock x={210} y={142} rx={16} ry={10} c="#b6bdc3" />
+    </Frame>
+  ),
+
+  fei: () => (
+    <Frame sky={['#6fb8f0', '#e4f4ff']} ground={null}>
+      <path d="M0 226 Q200 216 400 228 V260 H0Z" fill="#3a9ad0" />
+      <ellipse cx={190} cy={238} rx={50} ry={6} fill="#1e5a80" opacity={0.3} />
+      <Cloud x={70} y={60} s={0.7} />
+      <g transform="translate(330 50) rotate(-12)">
+        <ellipse cx={0} cy={0} rx={30} ry={7} fill="#fff" />
+        <path d="M-6 0 L-14 -18 L2 -2 Z M-6 2 L-14 18 L2 2 Z M-26 0 L-34 -10 L-22 -2Z" fill="#e8574f" />
+      </g>
+      <DinoG look={TEAL_FLY} x={196} y={104} scale={0.95} />
+      {[[96, 150], [120, 172], [150, 188]].map(([lx, ly]) => <path key={lx} d={`M${lx} ${ly} l-40 26`} stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.9} />)}
+      <path d="M90 90 q-10 -14 -4 -30 M302 90 q10 -14 4 -30" stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" />
+    </Frame>
+  ),
+  zhan: () => (
+    <Frame sky={['#cdeaf8', '#f4fbff']} ground="#e8f3fa">
+      <Penguin x={70} y={226} s={1} />
+      <Penguin x={330} y={226} s={1} />
+      <DinoG look={MASCOT} x={196} y={136} scale={0.95} />
+      <path d="M118 34 V224" stroke="#ffc93c" strokeWidth={5} strokeDasharray="10 8" strokeLinecap="round" />
+      <path d="M108 44 L118 30 L128 44 M108 214 L118 228 L128 214" stroke="#ffc93c" strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </Frame>
+  ),
+  zuo: () => (
+    <Frame sky={['#cdeaf8', '#f4fbff']} ground="#e8f3fa">
+      <path d="M50 250 Q40 176 120 168 H280 Q360 176 350 250Z" fill="#9aa3ab" />
+      <path d="M90 186 Q200 172 310 186" stroke="#fff" strokeWidth={5} fill="none" opacity={0.3} strokeLinecap="round" />
+      <DinoG look={MASCOT_SIT} x={112} y={100} scale={0.8} />
+      <DinoG look={{ ...GREEN, pose: 'sit' }} x={296} y={100} scale={0.8} flip />
+    </Frame>
+  ),
+  chi: () => (
+    <Frame sky={['#cdeaf8', '#f4fbff']} ground={null}>
+      <path d="M0 200 Q200 190 400 202 V260 H0Z" fill="#4fb0e0" />
+      <path d="M40 214 Q200 170 360 214 Q200 236 40 214Z" fill="#f0f8ff" />
+      <Seal x={180} y={190} s={1.2} />
+      <ellipse cx={278} cy={130} rx={22} ry={14} fill="#8a2f3a" />
+      <g transform="translate(300 116) rotate(-35)">
+        <path d="M14 0 L30 -12 L26 0 L30 12Z" fill="#ff9a3c" />
+        <ellipse cx={0} cy={0} rx={18} ry={9} fill="#ff9a3c" />
+      </g>
+      <Sparkles pts={[[340, 90], [330, 150], [250, 80]]} />
+    </Frame>
+  ),
+  kan: () => (
+    <Frame sky={['#9fd4f5', '#eef8ff']} ground={null}>
+      <path d="M0 150 H400 V260 H0Z" fill="#4fb0e0" />
+      <path d="M220 150 L250 112 L282 150Z" fill="#fff" stroke="#bfe4f5" strokeWidth={2} />
+      <path d="M330 140 h44 l-8 12 h-28z" fill="#e8574f" />
+      <path d="M352 140 V112 L372 134 Z" fill="#fff" />
+      <DinoG look={{ ...MASCOT, pose: 'look' }} x={96} y={196} scale={1.6} />
+      <path d="M-20 270 Q20 214 120 220 Q200 226 240 270Z" fill="#a8d98a" />
+      <path d="M196 150 Q268 132 332 138" stroke="#fff" strokeWidth={4} strokeDasharray="8 10" fill="none" strokeLinecap="round" />
+    </Frame>
+  ),
+
+  ma3: () => (
+    <Frame sky={['#bfe6ff', '#fff6e0']}>
+      <path d="M-20 250 Q200 200 420 236" stroke="#e8cf9c" strokeWidth={30} fill="none" />
+      {[[70, 214, 16], [44, 206, 11], [96, 222, 10]].map(([dx, dy, r]) => <circle key={dx} cx={dx} cy={dy} r={r} fill="#e8d9b8" opacity={0.9} />)}
+      <Horse x={210} y={140} s={1.05} />
+      <path d="M86 116 h-34 M90 132 h-50 M86 148 h-30" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+    </Frame>
+  ),
+  yang: () => (
+    <Frame sky={['#bfe6ff', '#fdf6e3']}>
+      <path d="M40 260 Q60 190 160 186 Q260 186 280 260Z" fill="#a9b1b8" />
+      <Goat x={150} y={140} s={1.1} />
+      <path d="M262 92 q12 12 0 24 M276 82 q20 22 0 44 M290 72 q28 32 0 64" stroke="#e07a2a" strokeWidth={4} fill="none" strokeLinecap="round" />
+    </Frame>
+  ),
+  cao: () => (
+    <Frame sky={['#ffe9b8', '#fffaf0']} ground={null}>
+      <Sun x={330} y={58} r={22} />
+      <path d="M0 236 H400 V260 H0Z" fill="#8a5a32" />
+      <DinoG look={GREEN} x={300} y={186} scale={0.55} flip />
+      {BLADES.map(({ x: gx, h, lean }, i) => (
+        <path key={i} d={`M${gx - 6} 240 Q${gx + lean / 2} ${240 - h / 2} ${gx + lean} ${240 - h} Q${gx + 2 + lean / 3} ${240 - h / 2} ${gx + 6} 240Z`} fill={['#5fae4f', '#7cc576', '#4f9a4a', '#8fd06a'][i % 4]} />
+      ))}
+      {BLADES.filter((_, i) => i % 4 === 1).map(({ x: gx, h, lean }) => (
+        <g key={gx}>
+          <circle cx={gx + lean} cy={244 - h} r={5} fill="#d8f4ff" stroke="#9ad8f0" strokeWidth={1.5} />
+          <circle cx={gx + lean - 1.5} cy={242.5 - h} r={1.6} fill="#fff" />
+        </g>
+      ))}
+    </Frame>
+  ),
+  xing: () => (
+    <Frame night ground="#33405f">
+      {[...Array(34)].map((_, i) => {
+        const sx = 12 + ((i * 71) % 380);
+        const sy = 10 + ((i * 43) % 170);
+        return i % 3 ? <circle key={i} cx={sx} cy={sy} r={2 + (i % 2)} fill="#fff6c8" /> : <Star key={i} x={sx} y={sy} r={6 + (i % 4) * 2} />;
+      })}
+      <path d="M300 40 L250 70" stroke="#fff6c8" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
+      <Star x={302} y={38} r={7} />
+      <DinoG look={MASCOT} x={90} y={196} scale={0.45} />
+    </Frame>
+  ),
+  tian2: () => (
+    <Frame sky={['#bfe6ff', '#fdf6e3']} ground="#a8d98a">
+      <path d="M96 112 H304 L352 244 H48 Z" fill="#9a6a3a" stroke="#e8cf9c" strokeWidth={12} strokeLinejoin="round" />
+      <path d="M200 112 V244 M72 178 H328" stroke="#e8cf9c" strokeWidth={12} />
+      {[124, 152, 180].map((cx) => <circle key={cx} cx={cx} cy={146} r={9} fill="#8fd06a" stroke="#5fae4f" strokeWidth={2} />)}
+      {[226, 252, 278].map((cx) => (
+        <g key={cx}>
+          <path d={`M${cx - 5} 150 L${cx + 5} 150 L${cx} 166 Z`} fill="#f2902a" />
+          <path d={`M${cx} 150 l-6 -12 M${cx} 150 l0 -14 M${cx} 150 l6 -12`} stroke="#4f9a4a" strokeWidth={3} strokeLinecap="round" />
+        </g>
+      ))}
+      {[118, 150, 182].map((cx) => <ellipse key={cx} cx={cx} cy={212} rx={12} ry={10} fill="#f29a2a" stroke="#d47a1a" strokeWidth={2} />)}
+      {[228, 258, 288].map((cx) => <path key={cx} d={`M${cx} 222 q-10 -14 0 -26 q10 12 0 26`} fill="#5fae4f" />)}
+      <DinoG look={BLUE} x={366} y={156} scale={0.42} flip />
+      <g transform="translate(330 150)">
+        <rect x={-14} y={-10} width={24} height={20} rx={4} fill="#5a9a7a" />
+        <path d="M-14 -4 L-30 -16" stroke="#5a9a7a" strokeWidth={5} strokeLinecap="round" />
+        {[[-34, -8], [-38, 2], [-30, 8]].map(([dx, dy]) => <path key={dx * dy} d={`M${dx} ${dy} q-3 6 0 8 q3 -2 0 -8Z`} fill="#8fc8f0" />)}
+      </g>
+    </Frame>
+  ),
+
+  yi: () => (
+    <Frame sky={['#ffe9c8', '#fffaf0']}>
+      <Glow x={200} y={148} rx={70} ry={74} />
+      <ellipse cx={200} cy={150} rx={44} ry={56} fill="#f6efd8" stroke="#e0d4b0" strokeWidth={3} />
+      <ellipse cx={186} cy={128} rx={10} ry={16} fill="#fff" opacity={0.7} />
+      <path d="M120 176 Q200 236 280 176 Q290 204 260 220 Q200 240 140 220 Q110 204 120 176Z" fill="#b88a5a" />
+      <path d="M126 186 Q200 236 274 186 M134 200 Q200 240 266 200 M118 178 l20 18 M150 196 l24 20 M196 206 l20 18 M240 194 l20 18 M280 178 l-18 20" stroke="#8a5a32" strokeWidth={3} fill="none" strokeLinecap="round" />
+    </Frame>
+  ),
+  er4: () => (
+    <Frame sky={['#dff3ff', '#fffaf0']}>
+      {[120, 280].map((ex, i) => (
+        <g key={ex}>
+          <DinoG look={{ ...GREEN, mouth: 'open' }} x={ex} y={130} scale={0.62} flip={i === 0} />
+          <path d={`M${ex - 46} 172 L${ex - 34} 160 L${ex - 22} 172 L${ex - 10} 158 L${ex + 2} 172 L${ex + 14} 158 L${ex + 26} 172 L${ex + 38} 160 L${ex + 46} 172 Q${ex + 50} 230 ${ex} 232 Q${ex - 50} 230 ${ex - 46} 172Z`} fill="#f6efd8" stroke="#e0d4b0" strokeWidth={3} />
+        </g>
+      ))}
+    </Frame>
+  ),
+  san: () => (
+    <Frame sky={['#e4f4d8', '#fbfff2']} ground={null}>
+      <path d="M40 220 Q40 30 200 30 Q360 30 360 220Z" fill="#f2c75c" />
+      <path d="M70 216 Q70 60 200 60 Q330 60 330 216Z" fill="#f7da8a" />
+      <ellipse cx={200} cy={180} rx={104} ry={84} fill="#7cc576" />
+      {[[140, 128, -18], [260, 128, 18]].map(([hx, hy, rot]) => (
+        <g key={hx} transform={`translate(${hx} ${hy}) rotate(${rot})`}>
+          <path d="M-20 0 Q-8 -70 0 -96 Q8 -70 20 0Z" fill="#fff6a8" opacity={0.6} transform="scale(1.3)" />
+          <path d="M-14 0 Q-6 -66 0 -88 Q6 -66 14 0Z" fill="#fff8e6" stroke="#c8b890" strokeWidth={2.5} />
+        </g>
+      ))}
+      <g transform="translate(200 186)">
+        <path d="M-24 0 Q-14 -52 0 -64 Q14 -52 24 0Z" fill="#fff6a8" opacity={0.6} transform="scale(1.3)" />
+        <path d="M-16 0 Q-8 -46 0 -56 Q8 -46 16 0Z" fill="#fff8e6" stroke="#c8b890" strokeWidth={2.5} />
+      </g>
+      {[156, 244].map((ex) => (
+        <g key={ex}>
+          <circle cx={ex} cy={166} r={11} fill="#fff" />
+          <circle cx={ex} cy={168} r={6.5} fill={INK} />
+        </g>
+      ))}
+      <path d="M170 232 Q200 250 230 232" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+    </Frame>
+  ),
+  si: () => (
+    <Frame sky={['#dff3ff', '#fffaf0']}>
+      {[67, 89, 139, 159].map((fx) => <Glow key={fx} x={200 + (fx - 100) * 1.3} y={238} rx={18} ry={7} c="#ffc93c" o={0.8} />)}
+      <DinoG look={{ body: 'quad', color: '#86b06f', belly: '#eaf4dc', accent: '#5c8a48' }} x={200} y={130} scale={1.3} />
+    </Frame>
+  ),
+  wu: () => (
+    <Frame night ground="#33405f">
+      {[[70, 96], [130, 52], [200, 34], [270, 52], [330, 96]].map(([sx, sy]) => (
+        <g key={sx}>
+          <circle cx={sx} cy={sy} r={30} fill="#fff6c8" opacity={0.18} />
+          <Star x={sx} y={sy} r={24} />
+        </g>
+      ))}
+      <DinoG look={MASCOT} x={150} y={186} scale={0.6} />
+      <path d="M172 204 Q206 196 214 172" stroke={INK} strokeWidth={14} fill="none" strokeLinecap="round" />
+      <path d="M172 204 Q206 196 214 172" stroke={MASCOT.color} strokeWidth={10} fill="none" strokeLinecap="round" />
+      <OpenHand x={216} y={150} s={0.55} c={MASCOT.color} />
     </Frame>
   ),
 };
