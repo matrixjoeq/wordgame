@@ -1,0 +1,166 @@
+import { useCallback, useEffect, useState } from 'react';
+import { DinoG, MASCOT } from '../art/Dino';
+import { ListenScene, Scene } from '../art/Scenes';
+import { CHARS } from '../content/content';
+import { sfx, speak, stopSpeaking, useSpeaking } from '../lib/audio';
+import type { Question } from '../lib/game';
+import { addUnique, updateSave } from '../lib/save';
+import { ArrowLeft, ArrowRight, SpeakerIcon } from './icons';
+import { Confetti } from './Confetti';
+
+export type QuizResult = { correct: number; total: number; wrongIds: string[] };
+
+function promptFor(q: Question) {
+  const c = CHARS[q.answer];
+  if (q.type === 'listen_char') return [c.hanzi, c.word, c.hanzi];
+  if (q.type === 'listen_sentence') return [c.sentence];
+  return ['看一看，是哪个字？'];
+}
+
+export function QuizRunner({
+  questions,
+  title,
+  onExit,
+  onDone,
+  onFocus,
+  onStar,
+}: {
+  questions: Question[];
+  title: string;
+  onExit: () => void;
+  onDone: (r: QuizResult) => void;
+  onFocus: (charId: string) => void;
+  onStar: () => void;
+}) {
+  const [idx, setIdx] = useState(0);
+  const [phase, setPhase] = useState<'answer' | 'correct' | 'relearn'>('answer');
+  const [picked, setPicked] = useState<string | null>(null);
+  const [correct, setCorrect] = useState(0);
+  const [wrongIds, setWrongIds] = useState<string[]>([]);
+  const speaking = useSpeaking();
+  const q = questions[idx];
+  const ans = CHARS[q.answer];
+
+  useEffect(() => {
+    onFocus(q.answer);
+    const t = setTimeout(() => speak(...promptFor(q)), 350);
+    return () => clearTimeout(t);
+  }, [idx]);
+
+  useEffect(() => () => stopSpeaking(), []);
+
+  const next = useCallback(
+    (c: number, w: string[]) => {
+      if (idx + 1 >= questions.length) {
+        onDone({ correct: c, total: questions.length, wrongIds: w });
+      } else {
+        sfx('page');
+        setIdx(idx + 1);
+        setPhase('answer');
+        setPicked(null);
+      }
+    },
+    [idx, questions.length, onDone],
+  );
+
+  const choose = (id: string) => {
+    if (phase !== 'answer') return;
+    setPicked(id);
+    if (id === q.answer) {
+      const c = correct + 1;
+      setCorrect(c);
+      setPhase('correct');
+      sfx('correct');
+      setTimeout(() => sfx('star'), 300);
+      onStar();
+      const missedThisRun = wrongIds.includes(q.answer);
+      updateSave((s) => {
+        const wrong = { ...s.wrongChars };
+        if (!missedThisRun && wrong[q.answer] && !wrong[q.answer].cleared) wrong[q.answer] = { ...wrong[q.answer], cleared: true };
+        return { ...s, stars: s.stars + 1, knownChars: addUnique(s.knownChars, q.answer), wrongChars: wrong };
+      });
+      speak('真棒！');
+      setTimeout(() => next(c, wrongIds), 1300);
+    } else {
+      sfx('wrong');
+      const w = addUnique(wrongIds, q.answer);
+      setWrongIds(w);
+      setPhase('relearn');
+      updateSave((s) => {
+        const prev = s.wrongChars[q.answer];
+        return { ...s, wrongChars: { ...s.wrongChars, [q.answer]: { count: (prev?.count ?? 0) + 1, lastAt: Date.now(), cleared: false } } };
+      });
+      setTimeout(() => speak('我们再看一看', ans.hanzi, ans.word, ans.memoryHint), 500);
+    }
+  };
+
+  const replay = () => {
+    if (phase === 'relearn') speak(ans.hanzi, ans.word, ans.memoryHint);
+    else speak(...promptFor(q));
+  };
+
+  return (
+    <div className="page quiz-page">
+      <div className="page-head">
+        <button className="link-btn" onClick={onExit}>
+          <ArrowLeft size={18} /> 返回地图
+        </button>
+        <div className="page-title">{title}</div>
+        <div className="page-count">{idx + 1} / {questions.length}</div>
+      </div>
+      <div className="dots">
+        {questions.map((_, i) => (
+          <span key={i} className={`dot ${i < idx ? 'done' : ''} ${i === idx ? 'cur' : ''}`} />
+        ))}
+      </div>
+
+      <div className={`scene-card ${phase === 'relearn' ? 'relearn' : ''}`} key={`${idx}-${phase === 'relearn'}`} data-qtype={q.type}>
+        {phase === 'relearn' || q.type === 'see_image' ? <Scene charId={q.answer} /> : <ListenScene sentence={q.type === 'listen_sentence'} />}
+        {phase === 'relearn' && (
+          <div className="relearn-overlay">
+            <svg viewBox="0 0 120 120" className="relearn-dino">
+              <DinoG look={MASCOT} x={60} y={62} scale={0.55} />
+            </svg>
+            <div className="relearn-card pop">
+              <div className="relearn-hanzi">{ans.hanzi}</div>
+              <div className="relearn-word">{ans.word}</div>
+            </div>
+          </div>
+        )}
+        {phase === 'correct' && <Confetti />}
+        <button className={`scene-speaker ${speaking ? 'speaking' : ''}`} onClick={replay} aria-label="再听一次">
+          <SpeakerIcon size={30} />
+        </button>
+      </div>
+
+      <div className="options">
+        {q.options.map((id) => {
+          const cls =
+            phase === 'correct' && id === q.answer
+              ? 'right'
+              : phase === 'relearn' && id === q.answer
+                ? 'reveal'
+                : phase === 'relearn' && id === picked
+                  ? 'wrong'
+                  : phase !== 'answer'
+                    ? 'dim'
+                    : '';
+          return (
+            <button key={id} className={`opt ${cls}`} onClick={() => choose(id)} disabled={phase !== 'answer'} data-ok={id === q.answer ? '1' : undefined}>
+              {CHARS[id].hanzi}
+              {phase === 'correct' && id === q.answer && <span className="fly-star">★</span>}
+            </button>
+          );
+        })}
+      </div>
+
+      {phase === 'relearn' && (
+        <div className="bottom-bar floating">
+          <button className="btn primary big pop" onClick={() => next(correct, wrongIds)} aria-label="下一题">
+            <ArrowRight size={32} />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

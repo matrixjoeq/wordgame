@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest';
+import { CARDS } from '../content/cards';
+import { CHARS, LEVELS, RARITY_ORDER } from '../content/content';
+import { buildQuiz, drawCard } from './game';
+
+describe('buildQuiz', () => {
+  it('builds 8 valid questions covering every character and all three types', () => {
+    for (const level of LEVELS) {
+      for (let n = 0; n < 200; n++) {
+        const qs = buildQuiz(level.charIds);
+        expect(qs).toHaveLength(8);
+        expect(new Set(qs.map((q) => q.answer))).toEqual(new Set(level.charIds));
+        for (const t of ['listen_char', 'see_image', 'listen_sentence']) {
+          expect(qs.filter((q) => q.type === t).length).toBeGreaterThanOrEqual(2);
+        }
+        for (const q of qs) {
+          expect(q.options).toHaveLength(4);
+          expect(new Set(q.options).size).toBe(4);
+          expect(q.options).toContain(q.answer);
+          q.options.forEach((o) => expect(level.charIds).toContain(o));
+        }
+      }
+    }
+  });
+
+  it('keeps sentences and words unambiguous within a level', () => {
+    for (const level of LEVELS) {
+      for (const id of level.charIds) {
+        const others = level.charIds.filter((c) => c !== id).map((c) => CHARS[c].hanzi);
+        for (const h of others) {
+          expect(CHARS[id].sentence).not.toContain(h);
+          expect(CHARS[id].word).not.toContain(h);
+        }
+        expect(CHARS[id].sentence).toContain(CHARS[id].hanzi);
+      }
+    }
+  });
+});
+
+describe('drawCard', () => {
+  it('has 24 cards across all five rarities', () => {
+    expect(CARDS).toHaveLength(24);
+    RARITY_ORDER.forEach((r) => expect(CARDS.some((c) => c.rarity === r)).toBe(true));
+  });
+
+  it('never repeats while guaranteeNew is set, until the set is complete', () => {
+    const owned: Record<string, number> = {};
+    for (let i = 0; i < CARDS.length; i++) {
+      const r = drawCard(owned, true);
+      expect(r.duplicate).toBe(false);
+      owned[r.card.id] = 1;
+    }
+    expect(Object.keys(owned)).toHaveLength(24);
+    expect(drawCard(owned, true).duplicate).toBe(true);
+  });
+
+  it('follows the rarity weights over 500 draws', () => {
+    const counts: Record<string, number> = {};
+    for (let i = 0; i < 500; i++) {
+      const r = drawCard({}, false);
+      counts[r.card.rarity] = (counts[r.card.rarity] ?? 0) + 1;
+    }
+    expect(counts.common).toBeGreaterThan(counts.rare);
+    expect(counts.rare).toBeGreaterThan(counts.legendary ?? 0);
+    expect(counts.common / 500).toBeGreaterThan(0.4);
+  });
+});
