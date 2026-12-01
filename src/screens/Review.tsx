@@ -3,6 +3,7 @@ import { Scene } from '../art/Scenes';
 import { ArrowLeft, SpeakerIcon } from '../components/icons';
 import { QuizRunner, type QuizResult } from '../components/QuizRunner';
 import { CHARS, levelOfChar } from '../content/content';
+import { line } from '../content/lines';
 import { sfx, speak } from '../lib/audio';
 import { shuffle, type Question } from '../lib/game';
 import { pendingWrong, useSave } from '../lib/save';
@@ -34,7 +35,7 @@ export function Review({ go, onFocus, onStar }: { go: Nav; onFocus: (charId: str
           setQuiz(null);
           setDone(r);
           sfx('reveal');
-          speak(r.wrongIds.length ? '复习完啦，还有几个字下次再练练' : '全部记住啦，真棒！');
+          speak(line(r.wrongIds.length ? 'reviewSomeLeft' : 'reviewAllDone'));
         }}
       />
     );

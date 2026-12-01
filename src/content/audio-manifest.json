@@ -1,0 +1,670 @@
+{
+ "voice": "zh-CN-XiaoxiaoNeural",
+ "silence": "silence.mp3",
+ "lines": {
+  "大": {
+   "file": "char-da.576c267c.mp3",
+   "ms": 696
+  },
+  "大恐龙": {
+   "file": "word-da.b541b0f9.mp3",
+   "ms": 1104
+  },
+  "大恐龙的大": {
+   "file": "callout-da.2939ae7b.mp3",
+   "ms": 1368
+  },
+  "大恐龙走路咚咚响。": {
+   "file": "sentence-da.aea1fb9e.mp3",
+   "ms": 2112
+  },
+  "一个人张开双手双脚，变得好大好大！": {
+   "file": "hint-da.0f98ba3b.mp3",
+   "ms": 3768
+  },
+  "小": {
+   "file": "char-xiao.5ad8b9dd.mp3",
+   "ms": 744
+  },
+  "小恐龙": {
+   "file": "word-xiao.b50a3ed4.mp3",
+   "ms": 1152
+  },
+  "小恐龙的小": {
+   "file": "callout-xiao.d16b6b3a.mp3",
+   "ms": 1512
+  },
+  "小恐龙从蛋里钻出来。": {
+   "file": "sentence-xiao.f157a14c.mp3",
+   "ms": 2304
+  },
+  "中间一竖，两边两点，像小小的水滴。": {
+   "file": "hint-xiao.e8f47ff9.mp3",
+   "ms": 3960
+  },
+  "人": {
+   "file": "char-ren.62a9f62d.mp3",
+   "ms": 696
+  },
+  "人们": {
+   "file": "word-ren.08f7af59.mp3",
+   "ms": 840
+  },
+  "人们的人": {
+   "file": "callout-ren.753973b2.mp3",
+   "ms": 1152
+  },
+  "一个人在和恐龙打招呼。": {
+   "file": "sentence-ren.712dac3c.mp3",
+   "ms": 2424
+  },
+  "像一个人迈开两条腿在走路。": {
+   "file": "hint-ren.2a269a33.mp3",
+   "ms": 3048
+  },
+  "口": {
+   "file": "char-kou.d9a62f15.mp3",
+   "ms": 696
+  },
+  "张口": {
+   "file": "word-kou.7d776f16.mp3",
+   "ms": 960
+  },
+  "张口的口": {
+   "file": "callout-kou.83dfbfbc.mp3",
+   "ms": 1272
+  },
+  "霸王龙张口吃果子。": {
+   "file": "sentence-kou.3b808a5a.mp3",
+   "ms": 2064
+  },
+  "方方的，像张开的嘴巴。": {
+   "file": "hint-kou.5a39e78a.mp3",
+   "ms": 2544
+  },
+  "手": {
+   "file": "char-shou.32dfa165.mp3",
+   "ms": 792
+  },
+  "拍手": {
+   "file": "word-shou.84b24033.mp3",
+   "ms": 912
+  },
+  "拍手的手": {
+   "file": "callout-shou.f2e4926d.mp3",
+   "ms": 1296
+  },
+  "伸出手和恐龙击个掌。": {
+   "file": "sentence-shou.f10af365.mp3",
+   "ms": 2328
+  },
+  "像一只手，上面是手指，下面是手腕。": {
+   "file": "hint-shou.99104c94.mp3",
+   "ms": 3960
+  },
+  "山": {
+   "file": "char-shan.0949197c.mp3",
+   "ms": 792
+  },
+  "高山": {
+   "file": "word-shan.74dc8442.mp3",
+   "ms": 912
+  },
+  "高山的山": {
+   "file": "callout-shan.d2f0143b.mp3",
+   "ms": 1296
+  },
+  "恐龙爬上了高高的山。": {
+   "file": "sentence-shan.337a9f1f.mp3",
+   "ms": 2184
+  },
+  "像三座连在一起的山峰。": {
+   "file": "hint-shan.84e1dff7.mp3",
+   "ms": 2400
+  },
+  "水": {
+   "file": "char-shui.b2a82cb3.mp3",
+   "ms": 816
+  },
+  "喝水": {
+   "file": "word-shui.989f9973.mp3",
+   "ms": 960
+  },
+  "喝水的水": {
+   "file": "callout-shui.f43ad011.mp3",
+   "ms": 1392
+  },
+  "恐龙在河边喝水。": {
+   "file": "sentence-shui.432d5ec8.mp3",
+   "ms": 1992
+  },
+  "中间是长长的水流，两边溅起小水花。": {
+   "file": "hint-shui.efb45831.mp3",
+   "ms": 4080
+  },
+  "木": {
+   "file": "char-mu.57e56b2f.mp3",
+   "ms": 672
+  },
+  "树木": {
+   "file": "word-mu.13f3d810.mp3",
+   "ms": 936
+  },
+  "树木的木": {
+   "file": "callout-mu.d414f547.mp3",
+   "ms": 1248
+  },
+  "长脖子恐龙吃树木的叶子。": {
+   "file": "sentence-mu.fa4e93ca.mp3",
+   "ms": 2832
+  },
+  "像一棵树，上面是树枝，下面是树根。": {
+   "file": "hint-mu.a28f927f.mp3",
+   "ms": 4008
+  },
+  "火": {
+   "file": "char-huo.cdb35a3d.mp3",
+   "ms": 744
+  },
+  "火苗": {
+   "file": "word-huo.26272f85.mp3",
+   "ms": 864
+  },
+  "火苗的火": {
+   "file": "callout-huo.6018e79e.mp3",
+   "ms": 1296
+  },
+  "红红的火苗跳呀跳。": {
+   "file": "sentence-huo.07ab723e.mp3",
+   "ms": 1968
+  },
+  "像一团跳动的火苗，两边冒出小火星。": {
+   "file": "hint-huo.2e2585b8.mp3",
+   "ms": 3840
+  },
+  "土": {
+   "file": "char-tu.a8d78976.mp3",
+   "ms": 720
+  },
+  "泥土": {
+   "file": "word-tu.b8b1d01f.mp3",
+   "ms": 984
+  },
+  "泥土的土": {
+   "file": "callout-tu.80a92140.mp3",
+   "ms": 1368
+  },
+  "恐龙在泥土里挖宝藏。": {
+   "file": "sentence-tu.76ee5823.mp3",
+   "ms": 2304
+  },
+  "下面一横是地面，上面冒出一棵小芽。": {
+   "file": "hint-tu.c91dce9d.mp3",
+   "ms": 3816
+  },
+  "日": {
+   "file": "char-ri.6cfbefee.mp3",
+   "ms": 696
+  },
+  "日出": {
+   "file": "word-ri.b7e85ddd.mp3",
+   "ms": 888
+  },
+  "日出的日": {
+   "file": "callout-ri.488a7d9b.mp3",
+   "ms": 1224
+  },
+  "早上太阳升起来，日出啦。": {
+   "file": "sentence-ri.c6787f64.mp3",
+   "ms": 2616
+  },
+  "圆圆的太阳，后来变成了方方的日。": {
+   "file": "hint-ri.683404d2.mp3",
+   "ms": 3528
+  },
+  "月": {
+   "file": "char-yue.23268338.mp3",
+   "ms": 696
+  },
+  "月亮": {
+   "file": "word-yue.9abbdd65.mp3",
+   "ms": 840
+  },
+  "月亮的月": {
+   "file": "callout-yue.2f05919a.mp3",
+   "ms": 1176
+  },
+  "晚上，弯弯的月亮出来了。": {
+   "file": "sentence-yue.45c9d412.mp3",
+   "ms": 2616
+  },
+  "像一弯月牙挂在天上。": {
+   "file": "hint-yue.c6904bb0.mp3",
+   "ms": 2520
+  },
+  "天": {
+   "file": "char-tian.5997f7d6.mp3",
+   "ms": 744
+  },
+  "天空": {
+   "file": "word-tian.c4bba82d.mp3",
+   "ms": 960
+  },
+  "天空的天": {
+   "file": "callout-tian.95a5bc2c.mp3",
+   "ms": 1344
+  },
+  "翼龙在天空中飞。": {
+   "file": "sentence-tian.18f3ad2f.mp3",
+   "ms": 1920
+  },
+  "一个人头顶上面那一横，就是天。": {
+   "file": "hint-tian.3816e0e3.mp3",
+   "ms": 3192
+  },
+  "地": {
+   "file": "char-di.042214ec.mp3",
+   "ms": 672
+  },
+  "大地": {
+   "file": "word-di.476720fa.mp3",
+   "ms": 888
+  },
+  "大地的地": {
+   "file": "callout-di.9c7ffbbd.mp3",
+   "ms": 1200
+  },
+  "恐龙在大地上奔跑。": {
+   "file": "sentence-di.c1a27a08.mp3",
+   "ms": 2160
+  },
+  "左边是土，大地上到处都是泥土。": {
+   "file": "hint-di.d694e566.mp3",
+   "ms": 3600
+  },
+  "云": {
+   "file": "char-yun.2fd3c12f.mp3",
+   "ms": 672
+  },
+  "白云": {
+   "file": "word-yun.96e344ac.mp3",
+   "ms": 888
+  },
+  "白云的云": {
+   "file": "callout-yun.3a5c1ad0.mp3",
+   "ms": 1248
+  },
+  "白云像软软的棉花糖。": {
+   "file": "sentence-yun.24e26989.mp3",
+   "ms": 2328
+  },
+  "上面两横像天上飘着的云朵。": {
+   "file": "hint-yun.15b9208d.mp3",
+   "ms": 2904
+  },
+  "爸": {
+   "file": "char-ba.dae625e1.mp3",
+   "ms": 720
+  },
+  "爸爸": {
+   "file": "word-ba.d101ecfb.mp3",
+   "ms": 840
+  },
+  "爸爸的爸": {
+   "file": "callout-ba.327be58d.mp3",
+   "ms": 1104
+  },
+  "恐龙爸爸背着宝宝散步。": {
+   "file": "sentence-ba.69e98238.mp3",
+   "ms": 2424
+  },
+  "上面是\"父\"字，爸爸就是父亲。": {
+   "file": "hint-ba.24bcd887.mp3",
+   "ms": 3072
+  },
+  "妈": {
+   "file": "char-ma.0b841448.mp3",
+   "ms": 648
+  },
+  "妈妈": {
+   "file": "word-ma.b7c699c1.mp3",
+   "ms": 864
+  },
+  "妈妈的妈": {
+   "file": "callout-ma.d5de0d8e.mp3",
+   "ms": 1200
+  },
+  "恐龙妈妈抱着恐龙蛋。": {
+   "file": "sentence-ma.7088aeb4.mp3",
+   "ms": 2376
+  },
+  "左边是\"女\"，妈妈是女的。": {
+   "file": "hint-ma.746149cb.mp3",
+   "ms": 2472
+  },
+  "我": {
+   "file": "char-wo.575b4867.mp3",
+   "ms": 648
+  },
+  "我们": {
+   "file": "word-wo.6cb5d523.mp3",
+   "ms": 792
+  },
+  "我们的我": {
+   "file": "callout-wo.365a3683.mp3",
+   "ms": 1104
+  },
+  "我是一只快乐的小恐龙。": {
+   "file": "sentence-wo.5f599f28.mp3",
+   "ms": 2232
+  },
+  "说\"我\"的时候，用手指指自己。": {
+   "file": "hint-wo.e0317ccf.mp3",
+   "ms": 2976
+  },
+  "家": {
+   "file": "char-jia.ed84fd45.mp3",
+   "ms": 720
+  },
+  "回家": {
+   "file": "word-jia.50f071d3.mp3",
+   "ms": 864
+  },
+  "回家的家": {
+   "file": "callout-jia.9a375611.mp3",
+   "ms": 1224
+  },
+  "天黑了，小恐龙回家啦。": {
+   "file": "sentence-jia.d83df87f.mp3",
+   "ms": 2592
+  },
+  "上面的宝盖头像屋顶，有屋顶才有家。": {
+   "file": "hint-jia.0ba8aba9.mp3",
+   "ms": 3912
+  },
+  "你": {
+   "file": "char-ni.14294b52.mp3",
+   "ms": 672
+  },
+  "你好": {
+   "file": "word-ni.a928c0b3.mp3",
+   "ms": 840
+  },
+  "你好的你": {
+   "file": "callout-ni.b8ad7b26.mp3",
+   "ms": 1176
+  },
+  "你好呀，一起做朋友吧！": {
+   "file": "sentence-ni.4cf1a90b.mp3",
+   "ms": 2328
+  },
+  "左边单人旁是一个人，\"你\"就是对面那个人。": {
+   "file": "hint-ni.6d7c3dd6.mp3",
+   "ms": 3912
+  },
+  "霸王龙，牙齿像小香蕉！": {
+   "file": "card-trex.0807db4b.mp3",
+   "ms": 2520
+  },
+  "三角龙，头上有三只小角！": {
+   "file": "card-trike.951e2128.mp3",
+   "ms": 2616
+  },
+  "剑龙，背板像一排小扇子！": {
+   "file": "card-stego.74422525.mp3",
+   "ms": 2688
+  },
+  "腕龙，伸长脖子够树叶！": {
+   "file": "card-brachio.fe9251bc.mp3",
+   "ms": 2592
+  },
+  "迅猛龙，跑起来一蹦一跳！": {
+   "file": "card-raptor.669b4e20.mp3",
+   "ms": 2544
+  },
+  "鸭嘴龙，嘴巴扁扁像小鸭子！": {
+   "file": "card-duck.b216d6a8.mp3",
+   "ms": 3072
+  },
+  "原角龙，爱在沙地里打滚！": {
+   "file": "card-proto.8e596b29.mp3",
+   "ms": 2760
+  },
+  "美颌龙，小得能站在手心！": {
+   "file": "card-compy.d2a998aa.mp3",
+   "ms": 2712
+  },
+  "窃蛋龙，其实是个好妈妈！": {
+   "file": "card-ovi.b0a37406.mp3",
+   "ms": 2616
+  },
+  "甲龙，尾巴像一把小锤子！": {
+   "file": "card-ankylo.8a476f3e.mp3",
+   "ms": 2592
+  },
+  "副栉龙，头顶有个小喇叭！": {
+   "file": "card-para.b27f53ea.mp3",
+   "ms": 2544
+  },
+  "肿头龙，脑袋硬得像头盔！": {
+   "file": "card-pachy.f032d066.mp3",
+   "ms": 2688
+  },
+  "禽龙，大拇指上有尖刺！": {
+   "file": "card-iguano.4d3d02c7.mp3",
+   "ms": 2592
+  },
+  "冠龙，头上戴着小红冠！": {
+   "file": "card-cory.c02fa38f.mp3",
+   "ms": 2448
+  },
+  "蛇颈龙，在海里游得飞快！": {
+   "file": "card-plesio.d7337b0e.mp3",
+   "ms": 2568
+  },
+  "棘龙，背上有一面大帆！": {
+   "file": "card-spino.129accd9.mp3",
+   "ms": 2448
+  },
+  "无齿翼龙，张开翅膀去滑翔！": {
+   "file": "card-ptera.f53bc737.mp3",
+   "ms": 2856
+  },
+  "梁龙，尾巴像长长的鞭子！": {
+   "file": "card-diplo.e23bbef9.mp3",
+   "ms": 2712
+  },
+  "沧龙，大海里的大个子！": {
+   "file": "card-mosa.65b795b4.mp3",
+   "ms": 2352
+  },
+  "镰刀龙，爪子像三把大镰刀！": {
+   "file": "card-therizino.c6ada798.mp3",
+   "ms": 2952
+  },
+  "恐爪龙，脚上有一把弯弯爪！": {
+   "file": "card-deino.9c4e303c.mp3",
+   "ms": 3024
+  },
+  "南方巨兽龙，比霸王龙还要大！": {
+   "file": "card-giga.3237c1e3.mp3",
+   "ms": 3048
+  },
+  "风神翼龙，翅膀比小飞机还宽！": {
+   "file": "card-quetzal.ee323f6b.mp3",
+   "ms": 3168
+  },
+  "彩虹小翼龙，翅膀闪着彩虹光！": {
+   "file": "card-rainbow.3d9c97fa.mp3",
+   "ms": 3288
+  },
+  "抽到啦！": {
+   "file": "rarity-common.686817e8.mp3",
+   "ms": 936
+  },
+  "哇，是稀有卡！": {
+   "file": "rarity-rare.d913a007.mp3",
+   "ms": 1656
+  },
+  "哇哦！是史诗卡！": {
+   "file": "rarity-epic.be5d6c7d.mp3",
+   "ms": 2400
+  },
+  "太厉害了！是传说卡！": {
+   "file": "rarity-legendary.f15aad3d.mp3",
+   "ms": 2736
+  },
+  "天哪！是神秘的隐藏卡！": {
+   "file": "rarity-hidden.e9cbf2ea.mp3",
+   "ms": 2952
+  },
+  "你好呀！我们一起来玩吧！": {
+   "file": "hello-1.ff1db626.mp3",
+   "ms": 2688
+  },
+  "你好呀，我是小恐龙，我们一起来认字吧！": {
+   "file": "voice-demo-1.5ad568bb.mp3",
+   "ms": 3600
+  },
+  "竖起小耳朵，找一找这个字。": {
+   "file": "find-char-1.82878c34.mp3",
+   "ms": 2640
+  },
+  "听好啦，是哪个字呢？": {
+   "file": "find-char-2.c40f6ae3.mp3",
+   "ms": 2088
+  },
+  "仔细听，帮我找到这个字吧。": {
+   "file": "find-char-3.2506a8f6.mp3",
+   "ms": 2544
+  },
+  "听听这句话，哪个字藏在里面？": {
+   "file": "find-in-sentence-1.9cecaf42.mp3",
+   "ms": 2784
+  },
+  "仔细听哦，这句话里有哪个字呀？": {
+   "file": "find-in-sentence-2.b16354e0.mp3",
+   "ms": 3000
+  },
+  "小耳朵准备好，听完找一找。": {
+   "file": "find-in-sentence-3.121a0253.mp3",
+   "ms": 2664
+  },
+  "看看这张图，是哪个字呀？": {
+   "file": "see-image-1.a7cf0405.mp3",
+   "ms": 2496
+  },
+  "仔细看看图，它说的是哪个字？": {
+   "file": "see-image-2.b37615b4.mp3",
+   "ms": 2880
+  },
+  "这张图是哪个字呢？找找看。": {
+   "file": "see-image-3.3931997a.mp3",
+   "ms": 3312
+  },
+  "真棒！": {
+   "file": "praise-1.af28c205.mp3",
+   "ms": 768
+  },
+  "答对啦！": {
+   "file": "praise-2.c39c1de6.mp3",
+   "ms": 936
+  },
+  "哇，一下就找到了！": {
+   "file": "praise-3.13e188c9.mp3",
+   "ms": 1968
+  },
+  "对啦，就是它！": {
+   "file": "praise-4.3c9f13c5.mp3",
+   "ms": 1536
+  },
+  "好眼力！": {
+   "file": "praise-5.238a58a2.mp3",
+   "ms": 960
+  },
+  "你真厉害！": {
+   "file": "praise-6.32b21e6a.mp3",
+   "ms": 1152
+  },
+  "没错没错！": {
+   "file": "praise-7.f6286b09.mp3",
+   "ms": 1200
+  },
+  "太棒啦！": {
+   "file": "praise-8.0887625e.mp3",
+   "ms": 936
+  },
+  "没关系，我们再看一看。": {
+   "file": "try-again-1.a1e52729.mp3",
+   "ms": 2232
+  },
+  "差一点点哦，一起再认识它一次。": {
+   "file": "try-again-2.e09cabf5.mp3",
+   "ms": 2952
+  },
+  "不要紧，我们来看看正确的字。": {
+   "file": "try-again-3.a2bac0ba.mp3",
+   "ms": 2688
+  },
+  "嗯，不是这个哦，我们一起看看。": {
+   "file": "try-again-4.76a44ae8.mp3",
+   "ms": 2928
+  },
+  "通关啦！你真棒！": {
+   "file": "level-clear-1.48e137a7.mp3",
+   "ms": 2280
+  },
+  "耶，通关啦！": {
+   "file": "level-clear-2.7536e574.mp3",
+   "ms": 1512
+  },
+  "太厉害了，通关啦！": {
+   "file": "level-clear-3.1815aea4.mp3",
+   "ms": 1992
+  },
+  "快点一下卡片，看看是哪只恐龙？": {
+   "file": "tap-card-1.e146a5ff.mp3",
+   "ms": 3048
+  },
+  "点一点卡片，看看谁来啦？": {
+   "file": "tap-card-2.6c559ce4.mp3",
+   "ms": 2496
+  },
+  "翻开卡片，看看抽到了谁！": {
+   "file": "tap-card-3.d6c371b0.mp3",
+   "ms": 2520
+  },
+  "新朋友加入图鉴啦！": {
+   "file": "new-card-1.d455fc91.mp3",
+   "ms": 1968
+  },
+  "欢迎新朋友，它住进图鉴啦！": {
+   "file": "new-card-2.3a732766.mp3",
+   "ms": 2664
+  },
+  "这张你已经有啦，送你三颗星星！": {
+   "file": "duplicate-card-1.5558ec8b.mp3",
+   "ms": 2856
+  },
+  "又是它呀！换成三颗星星送给你！": {
+   "file": "duplicate-card-2.e321b014.mp3",
+   "ms": 3624
+  },
+  "全都记住啦，你真棒！": {
+   "file": "review-all-done-1.e1ad5bf9.mp3",
+   "ms": 2136
+  },
+  "一个都没错，太厉害啦！": {
+   "file": "review-all-done-2.76ffc5cb.mp3",
+   "ms": 2280
+  },
+  "复习完啦！还有几个字，我们下次再练练。": {
+   "file": "review-some-left-1.9756d2d6.mp3",
+   "ms": 4344
+  },
+  "辛苦啦！剩下的字下次再来练一练。": {
+   "file": "review-some-left-2.9b7e8bb6.mp3",
+   "ms": 4008
+  }
+ }
+}

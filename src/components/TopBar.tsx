@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { DinoArt, MASCOT } from '../art/Dino';
+import { line } from '../content/lines';
 import { sfx, speak, stopSpeaking } from '../lib/audio';
 import { updateSave, useSave, type VoiceMode } from '../lib/save';
 import { MapIcon, MuteIcon, ParentIcon, SpeakerIcon, SystemVoiceIcon } from './icons';
@@ -19,7 +20,7 @@ export function TopBar({ onMap, onParent, starPulse }: { onMap: () => void; onPa
     if (next === 'mute') stopSpeaking();
     else {
       sfx('tap');
-      speak('你好呀');
+      speak(line('hello'));
     }
   };
 

@@ -3,7 +3,8 @@ import { CardBack, DinoCardView } from '../components/DinoCardView';
 import { Confetti } from '../components/Confetti';
 import { CARDS } from '../content/cards';
 import { RARITY_INFO, levelById } from '../content/content';
-import { sfx, speak, stopSpeaking } from '../lib/audio';
+import { LINES, RARITY_LINES, cardLine, line } from '../content/lines';
+import { preloadSpeech, sfx, speak, stopSpeaking } from '../lib/audio';
 import { DUPLICATE_STARS, EXTRA_DRAW_COST, drawCard, type DrawResult } from '../lib/game';
 import { getSave, updateSave, useSave } from '../lib/save';
 import type { Nav } from '../App';
@@ -19,7 +20,8 @@ export function Reward({ levelId, correct, total, firstClear, go, onStar }: { le
 
   useEffect(() => {
     sfx('reveal');
-    const t = setTimeout(() => speak('通关啦！', '点一下，翻开看看抽到了谁'), 600);
+    const t = setTimeout(() => speak(line('levelClear'), line('tapCard')), 600);
+    preloadSpeech([...Object.values(RARITY_LINES), ...LINES.newCard, ...LINES.duplicateCard]);
     return () => {
       clearTimeout(t);
       stopSpeaking();
@@ -45,7 +47,7 @@ export function Reward({ levelId, correct, total, firstClear, go, onStar }: { le
         onStar();
         setTimeout(() => sfx('star'), 500);
       }
-      speak(`${RARITY_INFO[r.card.rarity].label}卡`, r.card.name, r.card.trait, ...(r.duplicate ? ['这张已经有了，换成三颗星星'] : []));
+      speak(RARITY_LINES[r.card.rarity], cardLine(r.card), line(r.duplicate ? 'duplicateCard' : 'newCard'));
     }, 650);
   };
 
