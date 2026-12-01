@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react';
 import { Scene } from '../art/Scenes';
 import { ArrowLeft, SpeakerIcon } from '../components/icons';
 import { QuizRunner, type QuizResult } from '../components/QuizRunner';
-import { CHARS, levelOfChar } from '../content/content';
+import { CHARS } from '../content/content';
 import { line } from '../content/lines';
 import { sfx, speak } from '../lib/audio';
-import { shuffle, type Question } from '../lib/game';
+import { buildReviewQuiz, type Question } from '../lib/game';
 import { pendingWrong, useSave } from '../lib/save';
 import type { Nav } from '../App';
 
@@ -14,12 +14,6 @@ export function Review({ go, onFocus, onStar }: { go: Nav; onFocus: (charId: str
   const pending = pendingWrong(save);
   const [quiz, setQuiz] = useState<Question[] | null>(null);
   const [done, setDone] = useState<QuizResult | null>(null);
-
-  const build = () =>
-    shuffle(pending).map((id): Question => {
-      const pool = levelOfChar(id)!.charIds.filter((c) => c !== id);
-      return { type: Math.random() < 0.5 ? 'listen_char' : 'see_image', answer: id, options: shuffle([id, ...shuffle(pool).slice(0, 3)]) };
-    });
 
   const cleared = useMemo(() => Object.values(save.wrongChars).filter((e) => e.cleared).length, [save.wrongChars]);
 
@@ -79,7 +73,7 @@ export function Review({ go, onFocus, onStar }: { go: Nav; onFocus: (charId: str
             })}
           </div>
           <div className="bottom-bar">
-            <button className="btn primary big" onClick={() => { sfx('unlock'); setDone(null); setQuiz(build()); }}>
+            <button className="btn primary big" onClick={() => { sfx('unlock'); setDone(null); setQuiz(buildReviewQuiz(pending)); }}>
               练一练 ▶
             </button>
           </div>
