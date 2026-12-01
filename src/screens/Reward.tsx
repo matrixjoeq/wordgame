@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { CardBack, DinoCardView } from '../components/DinoCardView';
 import { Confetti } from '../components/Confetti';
 import { CARDS } from '../content/cards';
-import { RARITY_INFO, levelById } from '../content/content';
+import { LEVELS, RARITY_INFO, levelById } from '../content/content';
 import { LINES, RARITY_LINES, cardLine, line } from '../content/lines';
 import { preloadSpeech, sfx, speak, stopSpeaking } from '../lib/audio';
-import { DUPLICATE_STARS, EXTRA_DRAW_COST, drawCard, type DrawResult } from '../lib/game';
+import { DUPLICATE_STARS, EXTRA_DRAW_COST, FINALE_MIN_RARITY, drawCard, type DrawResult } from '../lib/game';
 import { getSave, updateSave, useSave } from '../lib/save';
 import type { Nav } from '../App';
 
@@ -16,6 +16,7 @@ export function Reward({ levelId, correct, total, firstClear, go, onStar }: { le
   const [guaranteeNew, setGuaranteeNew] = useState(firstClear);
   const [drawNo, setDrawNo] = useState(0);
   const nextLevel = levelById(levelId + 1);
+  const isFinale = levelId === LEVELS[LEVELS.length - 1].id;
   const owned = Object.keys(save.ownedCards).length;
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export function Reward({ levelId, correct, total, firstClear, go, onStar }: { le
     if (result || flipping) return;
     setFlipping(true);
     sfx('flip');
-    const r = drawCard(getSave().ownedCards, guaranteeNew);
+    const r = drawCard(getSave().ownedCards, guaranteeNew, Math.random, guaranteeNew && isFinale ? FINALE_MIN_RARITY : 'common');
     setTimeout(() => {
       updateSave((s) => ({
         ...s,
@@ -63,7 +64,7 @@ export function Reward({ levelId, correct, total, firstClear, go, onStar }: { le
   return (
     <div className="page reward-page">
       {result && <Confetti count={40} key={drawNo} />}
-      <h1 className="reward-title pop">通关啦！</h1>
+      <h1 className="reward-title pop">{isFinale ? '五座岛全部通关啦！' : '通关啦！'}</h1>
       <p className="reward-sub">
         {result ? `答对 ${correct}/${total} 题` : '点一下，翻开看看抽到了谁'}
       </p>
@@ -103,7 +104,7 @@ export function Reward({ levelId, correct, total, firstClear, go, onStar }: { le
           {nextLevel ? (
             <button className="btn primary" onClick={() => go({ name: 'learn', levelId: nextLevel.id })}>下一关</button>
           ) : (
-            <button className="btn primary" disabled>新岛屿即将开放</button>
+            <button className="btn primary" onClick={() => go({ name: 'home' })}>全部通关啦 🎉</button>
           )}
           <button className="btn ghost" onClick={() => go({ name: 'home' })}>返回地图</button>
         </div>

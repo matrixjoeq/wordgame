@@ -402,6 +402,606 @@
    "file": "hint-ni.6d7c3dd6.mp3",
    "ms": 3912
   },
+  "头": {
+   "file": "char-tou.388bfff9.mp3",
+   "ms": 696
+  },
+  "点头": {
+   "file": "word-tou.b2b657b3.mp3",
+   "ms": 888
+  },
+  "点头的头": {
+   "file": "callout-tou.f38b3995.mp3",
+   "ms": 1296
+  },
+  "小恐龙点点头。": {
+   "file": "sentence-tou.5d23e267.mp3",
+   "ms": 1776
+  },
+  "上面两点像眼睛，下面像个大字，大大的脑袋就是头。": {
+   "file": "hint-tou.a39a113c.mp3",
+   "ms": 5520
+  },
+  "耳": {
+   "file": "char-er3.e559cc7b.mp3",
+   "ms": 672
+  },
+  "耳朵": {
+   "file": "word-er3.c831df8d.mp3",
+   "ms": 864
+  },
+  "耳朵的耳": {
+   "file": "callout-er3.9eade115.mp3",
+   "ms": 1152
+  },
+  "竖起小耳朵，听一听。": {
+   "file": "sentence-er3.5531ede9.mp3",
+   "ms": 2328
+  },
+  "像一只耳朵，里面两横是弯弯的耳洞。": {
+   "file": "hint-er3.15adb68d.mp3",
+   "ms": 3600
+  },
+  "牙": {
+   "file": "char-ya.a977aaf0.mp3",
+   "ms": 696
+  },
+  "刷牙": {
+   "file": "word-ya.6f06853d.mp3",
+   "ms": 984
+  },
+  "刷牙的牙": {
+   "file": "callout-ya.dac0d25a.mp3",
+   "ms": 1344
+  },
+  "小恐龙张大口刷牙。": {
+   "file": "sentence-ya.f0cfe01f.mp3",
+   "ms": 2232
+  },
+  "像一颗大牙齿，下面长长的是牙根。": {
+   "file": "hint-ya.4d65b77f.mp3",
+   "ms": 3576
+  },
+  "足": {
+   "file": "char-zu.c9f2277f.mp3",
+   "ms": 768
+  },
+  "足球": {
+   "file": "word-zu.7adf60ee.mp3",
+   "ms": 936
+  },
+  "足球的足": {
+   "file": "callout-zu.16e0fb76.mp3",
+   "ms": 1368
+  },
+  "小恐龙最爱踢足球。": {
+   "file": "sentence-zu.03b35bf8.mp3",
+   "ms": 2160
+  },
+  "上面的口像膝盖，下面像一只脚，足就是脚。": {
+   "file": "hint-zu.6036b882.mp3",
+   "ms": 4488
+  },
+  "心": {
+   "file": "char-xin.1f5a4457.mp3",
+   "ms": 768
+  },
+  "爱心": {
+   "file": "word-xin.e0b2988c.mp3",
+   "ms": 888
+  },
+  "爱心的心": {
+   "file": "callout-xin.9371da8c.mp3",
+   "ms": 1320
+  },
+  "我画了一颗爱心送给妈妈。": {
+   "file": "sentence-xin.2b38f031.mp3",
+   "ms": 2424
+  },
+  "弯弯的卧钩像碗，三个点是心在扑通扑通跳。": {
+   "file": "hint-xin.678ffdb0.mp3",
+   "ms": 4464
+  },
+  "雨": {
+   "file": "char-yu3.4eca459e.mp3",
+   "ms": 648
+  },
+  "下雨": {
+   "file": "word-yu3.ffd6a4f5.mp3",
+   "ms": 960
+  },
+  "下雨的雨": {
+   "file": "callout-yu3.71825df8.mp3",
+   "ms": 1272
+  },
+  "下雨啦，小恐龙躲在大树下。": {
+   "file": "sentence-yu3.647ead53.mp3",
+   "ms": 3072
+  },
+  "上面一横是天，下面的小点点是雨滴。": {
+   "file": "hint-yu3.e21fd76b.mp3",
+   "ms": 3792
+  },
+  "风": {
+   "file": "char-feng.2f4abfc0.mp3",
+   "ms": 744
+  },
+  "大风": {
+   "file": "word-feng.2fb9c01c.mp3",
+   "ms": 888
+  },
+  "大风的风": {
+   "file": "callout-feng.2bf03899.mp3",
+   "ms": 1296
+  },
+  "大风吹跑了小恐龙的帽子。": {
+   "file": "sentence-feng.fbfd5851.mp3",
+   "ms": 2568
+  },
+  "外面像鼓起来的风帆，里面的叉是转呀转的风车。": {
+   "file": "hint-feng.9ffd40a3.mp3",
+   "ms": 4752
+  },
+  "花": {
+   "file": "char-hua.3eaaab10.mp3",
+   "ms": 672
+  },
+  "小花": {
+   "file": "word-hua.bbf535fd.mp3",
+   "ms": 936
+  },
+  "小花的花": {
+   "file": "callout-hua.17db983c.mp3",
+   "ms": 1296
+  },
+  "山坡上开满了小花。": {
+   "file": "sentence-hua.ae42371c.mp3",
+   "ms": 2088
+  },
+  "上面草字头是叶子，花朵就开在叶子上。": {
+   "file": "hint-hua.30a2353a.mp3",
+   "ms": 4104
+  },
+  "鸟": {
+   "file": "char-niao.b871f94c.mp3",
+   "ms": 696
+  },
+  "小鸟": {
+   "file": "word-niao.8e5ef530.mp3",
+   "ms": 960
+  },
+  "小鸟的鸟": {
+   "file": "callout-niao.896fca18.mp3",
+   "ms": 1344
+  },
+  "小鸟落在恐龙的头上。": {
+   "file": "sentence-niao.3d3d1a44.mp3",
+   "ms": 2496
+  },
+  "上面一点是鸟的眼睛，最下面一横是鸟的小爪子。": {
+   "file": "hint-niao.de37a3b5.mp3",
+   "ms": 4800
+  },
+  "虫": {
+   "file": "char-chong.03565b8e.mp3",
+   "ms": 768
+  },
+  "虫子": {
+   "file": "word-chong.f855abee.mp3",
+   "ms": 912
+  },
+  "虫子的虫": {
+   "file": "callout-chong.13117ec6.mp3",
+   "ms": 1320
+  },
+  "一只小虫在叶子上爬。": {
+   "file": "sentence-chong.4089b09c.mp3",
+   "ms": 2304
+  },
+  "上面的口是虫子的头，下面弯弯的是身子。": {
+   "file": "hint-chong.554f464f.mp3",
+   "ms": 4128
+  },
+  "雪": {
+   "file": "char-xue.6a20be13.mp3",
+   "ms": 840
+  },
+  "雪花": {
+   "file": "word-xue.7350aedb.mp3",
+   "ms": 984
+  },
+  "雪花的雪": {
+   "file": "callout-xue.46d804e2.mp3",
+   "ms": 1392
+  },
+  "天上飘下白白的雪花。": {
+   "file": "sentence-xue.b985a0a8.mp3",
+   "ms": 2376
+  },
+  "上面是雨字头，下面像小扫帚，下雪了来扫雪。": {
+   "file": "hint-xue.e51c842b.mp3",
+   "ms": 4848
+  },
+  "冰": {
+   "file": "char-bing.9e8c4d1a.mp3",
+   "ms": 624
+  },
+  "冰块": {
+   "file": "word-bing.31722c7b.mp3",
+   "ms": 912
+  },
+  "冰块的冰": {
+   "file": "callout-bing.af937c7d.mp3",
+   "ms": 1224
+  },
+  "水冷了，就会变成冰。": {
+   "file": "sentence-bing.1c675246.mp3",
+   "ms": 2424
+  },
+  "水字边上加两点，水冻住了就是冰。": {
+   "file": "hint-bing.af428f61.mp3",
+   "ms": 3768
+  },
+  "鱼": {
+   "file": "char-yu2.01d97865.mp3",
+   "ms": 624
+  },
+  "小鱼": {
+   "file": "word-yu2.be37b1e2.mp3",
+   "ms": 960
+  },
+  "小鱼的鱼": {
+   "file": "callout-yu2.9377a838.mp3",
+   "ms": 1272
+  },
+  "小鱼在水里游来游去。": {
+   "file": "sentence-yu2.d8f7f2ab.mp3",
+   "ms": 2184
+  },
+  "上面是鱼头，中间的田是鱼鳞，下面一横是鱼尾巴。": {
+   "file": "hint-yu2.1cfca171.mp3",
+   "ms": 5256
+  },
+  "贝": {
+   "file": "char-bei.54548e64.mp3",
+   "ms": 720
+  },
+  "贝壳": {
+   "file": "word-bei.fdd512b4.mp3",
+   "ms": 960
+  },
+  "贝壳的贝": {
+   "file": "callout-bei.0198b81f.mp3",
+   "ms": 1272
+  },
+  "小恐龙在水边捡贝壳。": {
+   "file": "sentence-bei.724a05f1.mp3",
+   "ms": 2592
+  },
+  "像一个张开的贝壳，下面两点是贝壳的小脚。": {
+   "file": "hint-bei.e3b8b282.mp3",
+   "ms": 4488
+  },
+  "石": {
+   "file": "char-shi.1e2b26ce.mp3",
+   "ms": 816
+  },
+  "石头": {
+   "file": "word-shi.e8266d7e.mp3",
+   "ms": 960
+  },
+  "石头的石": {
+   "file": "callout-shi.bff9886a.mp3",
+   "ms": 1368
+  },
+  "海边有很多大石头。": {
+   "file": "sentence-shi.78f6583e.mp3",
+   "ms": 2040
+  },
+  "山崖下面掉下来一块石头，那个口就是石头。": {
+   "file": "hint-shi.6bcd4488.mp3",
+   "ms": 4536
+  },
+  "飞": {
+   "file": "char-fei.c241907f.mp3",
+   "ms": 720
+  },
+  "飞机": {
+   "file": "word-fei.8bb5158b.mp3",
+   "ms": 912
+  },
+  "飞机的飞": {
+   "file": "callout-fei.a3f53ed0.mp3",
+   "ms": 1272
+  },
+  "小翼龙飞上天。": {
+   "file": "sentence-fei.cca63f51.mp3",
+   "ms": 1704
+  },
+  "像小鸟张开翅膀，扑扇扑扇往上飞。": {
+   "file": "hint-fei.9992bdec.mp3",
+   "ms": 3888
+  },
+  "站": {
+   "file": "char-zhan.8a5f9d22.mp3",
+   "ms": 720
+  },
+  "站好": {
+   "file": "word-zhan.7aa9ac39.mp3",
+   "ms": 888
+  },
+  "站好的站": {
+   "file": "callout-zhan.ef791f69.mp3",
+   "ms": 1224
+  },
+  "小恐龙站得直直的。": {
+   "file": "sentence-zhan.0a59573a.mp3",
+   "ms": 2064
+  },
+  "左边是立，一个人稳稳地站在地上。": {
+   "file": "hint-zhan.dc355659.mp3",
+   "ms": 3552
+  },
+  "坐": {
+   "file": "char-zuo.78fa56f5.mp3",
+   "ms": 720
+  },
+  "坐下": {
+   "file": "word-zuo.816922e0.mp3",
+   "ms": 888
+  },
+  "坐下的坐": {
+   "file": "callout-zuo.6f68dde3.mp3",
+   "ms": 1248
+  },
+  "小恐龙坐在石头上。": {
+   "file": "sentence-zuo.fe3d97b5.mp3",
+   "ms": 2064
+  },
+  "两个人坐在土堆上，面对面说悄悄话。": {
+   "file": "hint-zuo.568511f2.mp3",
+   "ms": 3816
+  },
+  "吃": {
+   "file": "char-chi.41ecc003.mp3",
+   "ms": 720
+  },
+  "吃饭": {
+   "file": "word-chi.f19cb3ed.mp3",
+   "ms": 888
+  },
+  "吃饭的吃": {
+   "file": "callout-chi.b655f9c9.mp3",
+   "ms": 1320
+  },
+  "海豹大口吃小鱼。": {
+   "file": "sentence-chi.2a26e3cc.mp3",
+   "ms": 1896
+  },
+  "左边是口，吃东西要用口。": {
+   "file": "hint-chi.79465190.mp3",
+   "ms": 2712
+  },
+  "看": {
+   "file": "char-kan.f6b01b64.mp3",
+   "ms": 720
+  },
+  "看见": {
+   "file": "word-kan.26775d27.mp3",
+   "ms": 864
+  },
+  "看见的看": {
+   "file": "callout-kan.d66e9292.mp3",
+   "ms": 1224
+  },
+  "小恐龙爬上山，看大海。": {
+   "file": "sentence-kan.4f0a8d04.mp3",
+   "ms": 2808
+  },
+  "上面是手，下面是眼睛，把手搭在眼睛上看远方。": {
+   "file": "hint-kan.f946bc7e.mp3",
+   "ms": 5016
+  },
+  "马": {
+   "file": "char-ma3.2dc4e05b.mp3",
+   "ms": 672
+  },
+  "小马": {
+   "file": "word-ma3.67d12aa6.mp3",
+   "ms": 960
+  },
+  "小马的马": {
+   "file": "callout-ma3.3f72b40a.mp3",
+   "ms": 1272
+  },
+  "小马跑得真快。": {
+   "file": "sentence-ma3.207e004d.mp3",
+   "ms": 1656
+  },
+  "折来折去像马的头和背，最下面一横是地面。妈妈的妈，右边就是马。": {
+   "file": "hint-ma3.ba8bb1e5.mp3",
+   "ms": 7632
+  },
+  "羊": {
+   "file": "char-yang.9020dd1c.mp3",
+   "ms": 696
+  },
+  "山羊": {
+   "file": "word-yang.fbdbff95.mp3",
+   "ms": 1008
+  },
+  "山羊的羊": {
+   "file": "callout-yang.e5d701a0.mp3",
+   "ms": 1392
+  },
+  "山羊咩咩叫。": {
+   "file": "sentence-yang.f96cd85f.mp3",
+   "ms": 1560
+  },
+  "上面两点是弯弯的羊角，下面是羊的身子和腿。": {
+   "file": "hint-yang.a928490a.mp3",
+   "ms": 4632
+  },
+  "草": {
+   "file": "char-cao.b14e0696.mp3",
+   "ms": 720
+  },
+  "小草": {
+   "file": "word-cao.c84df5f2.mp3",
+   "ms": 960
+  },
+  "小草的草": {
+   "file": "callout-cao.e34d056b.mp3",
+   "ms": 1344
+  },
+  "春天，小草绿了。": {
+   "file": "sentence-cao.750fe6b2.mp3",
+   "ms": 2088
+  },
+  "上面草字头像两棵小草，下面是早，早上的小草挂着露珠。": {
+   "file": "hint-cao.00bfaeb7.mp3",
+   "ms": 6144
+  },
+  "星": {
+   "file": "char-xing.926bfc60.mp3",
+   "ms": 816
+  },
+  "星星": {
+   "file": "word-xing.8b326d6d.mp3",
+   "ms": 936
+  },
+  "星星的星": {
+   "file": "callout-xing.211ad654.mp3",
+   "ms": 1320
+  },
+  "晚上，天上有好多星星。": {
+   "file": "sentence-xing.d3d19173.mp3",
+   "ms": 2616
+  },
+  "上面一个日是亮亮的光，下面是生，星星一闪一闪发光。": {
+   "file": "hint-xing.34af26f2.mp3",
+   "ms": 5832
+  },
+  "田": {
+   "file": "char-tian2.6e64cb26.mp3",
+   "ms": 768
+  },
+  "田地": {
+   "file": "word-tian2.27356e77.mp3",
+   "ms": 936
+  },
+  "田地的田": {
+   "file": "callout-tian2.f17b777c.mp3",
+   "ms": 1344
+  },
+  "爸爸在田里种菜。": {
+   "file": "sentence-tian2.e0047e88.mp3",
+   "ms": 1896
+  },
+  "方方的田，中间一个十，把田分成四小块。": {
+   "file": "hint-tian2.f2966ecf.mp3",
+   "ms": 4296
+  },
+  "一": {
+   "file": "char-yi.66e091ef.mp3",
+   "ms": 648
+  },
+  "一个": {
+   "file": "word-yi.7af0e518.mp3",
+   "ms": 864
+  },
+  "一个的一": {
+   "file": "callout-yi.7ffc084d.mp3",
+   "ms": 1128
+  },
+  "窝里只有一个大恐龙蛋。": {
+   "file": "sentence-yi.d7136d16.mp3",
+   "ms": 2232
+  },
+  "一根横线，就是一。": {
+   "file": "hint-yi.c57200ed.mp3",
+   "ms": 2136
+  },
+  "二": {
+   "file": "char-er4.99280bce.mp3",
+   "ms": 720
+  },
+  "第二": {
+   "file": "word-er4.7240570d.mp3",
+   "ms": 840
+  },
+  "第二的二": {
+   "file": "callout-er4.adbddd94.mp3",
+   "ms": 1128
+  },
+  "第二只小恐龙也出来啦！": {
+   "file": "sentence-er4.c48fd2ca.mp3",
+   "ms": 2256
+  },
+  "两条横线，上面短，下面长，就是二。": {
+   "file": "hint-er4.70e09e10.mp3",
+   "ms": 4152
+  },
+  "三": {
+   "file": "char-san.e5bee732.mp3",
+   "ms": 768
+  },
+  "三角龙": {
+   "file": "word-san.12cdd439.mp3",
+   "ms": 1200
+  },
+  "三角龙的三": {
+   "file": "callout-san.6da6c365.mp3",
+   "ms": 1512
+  },
+  "三角龙头上有三只角。": {
+   "file": "sentence-san.e8428640.mp3",
+   "ms": 2568
+  },
+  "三条横线，就是三，中间那条最短。": {
+   "file": "hint-san.cc227f50.mp3",
+   "ms": 3936
+  },
+  "四": {
+   "file": "char-si.770a5c0c.mp3",
+   "ms": 792
+  },
+  "四只脚": {
+   "file": "word-si.bf708daa.mp3",
+   "ms": 1200
+  },
+  "四只脚的四": {
+   "file": "callout-si.1991a997.mp3",
+   "ms": 1560
+  },
+  "大恐龙有四只脚。": {
+   "file": "sentence-si.caa7ca58.mp3",
+   "ms": 1872
+  },
+  "像一扇窗，四四方方有四个角。": {
+   "file": "hint-si.e3443958.mp3",
+   "ms": 3312
+  },
+  "五": {
+   "file": "char-wu.834708a5.mp3",
+   "ms": 696
+  },
+  "五星": {
+   "file": "word-wu.f4c15274.mp3",
+   "ms": 864
+  },
+  "五星的五": {
+   "file": "callout-wu.84841af6.mp3",
+   "ms": 1272
+  },
+  "天上亮起五颗星星。": {
+   "file": "sentence-wu.64f2a5f1.mp3",
+   "ms": 2112
+  },
+  "数一数一只手，正好五根手指。": {
+   "file": "hint-wu.c994a0f8.mp3",
+   "ms": 3168
+  },
   "霸王龙，牙齿像小香蕉！": {
    "file": "card-trex.0807db4b.mp3",
    "ms": 2520

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CARDS } from '../content/cards';
-import { CHARS, LEVELS, RARITY_ORDER } from '../content/content';
-import { buildQuiz, buildReviewQuiz, drawCard } from './game';
+import { CHARS, ISLANDS, LEVELS, RARITY_ORDER } from '../content/content';
+import { callout } from '../content/lines';
+import { FINALE_MIN_RARITY, buildQuiz, buildReviewQuiz, drawCard, type Question } from './game';
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -13,6 +14,33 @@ function mulberry32(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/** What the child actually hears or sees for a question; two questions with the same prompt are effectively identical. */
+const promptOf = (q: Question) =>
+  q.type === 'listen_char' ? callout(CHARS[q.answer]) : q.type === 'listen_sentence' ? CHARS[q.answer].sentence : `picture:${q.answer}`;
+
+describe('content', () => {
+  it('has 10 levels of 5 characters over 5 open islands, each of the 50 characters used once', () => {
+    expect(LEVELS.map((l) => l.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const used = LEVELS.flatMap((l) => l.charIds);
+    expect(used).toHaveLength(50);
+    expect(new Set(used).size).toBe(50);
+    expect(new Set(used)).toEqual(new Set(Object.keys(CHARS)));
+    Object.entries(CHARS).forEach(([id, c]) => expect(c.id).toBe(id));
+    expect(new Set(Object.values(CHARS).map((c) => c.hanzi)).size).toBe(50);
+    for (const isl of ISLANDS) {
+      expect(isl.open).toBe(true);
+      for (const lid of isl.levelIds) expect(LEVELS.find((l) => l.id === lid)?.islandId).toBe(isl.id);
+    }
+    expect(ISLANDS.flatMap((i) => i.levelIds).sort((a, b) => a - b)).toEqual(LEVELS.map((l) => l.id));
+  });
+
+  it('gives every character its own word, callout and sentence', () => {
+    const all = Object.values(CHARS);
+    for (const key of ['word', 'sentence'] as const) expect(new Set(all.map((c) => c[key])).size).toBe(all.length);
+    expect(new Set(all.map(callout)).size).toBe(all.length);
+  });
+});
 
 describe('buildQuiz', () => {
   it('builds 8 valid questions covering every character and all three types', () => {
@@ -44,6 +72,7 @@ describe('buildQuiz', () => {
           expect(qs.filter((q) => q.type === t).length).toBeGreaterThanOrEqual(2);
         }
         expect(new Set(qs.map((q) => `${q.answer}|${q.type}`)).size).toBe(qs.length);
+        expect(new Set(qs.map(promptOf)).size).toBe(qs.length);
         qs.forEach((q, i) => i > 0 && expect(q.answer).not.toBe(qs[i - 1].answer));
 
         const seen = new Map<string, { index: number; set: string }>();
@@ -61,11 +90,17 @@ describe('buildQuiz', () => {
     }
   });
 
-  it('builds review quizzes with each pending character once (seeded)', () => {
-    const pending = [...LEVELS[0].charIds.slice(0, 3), ...LEVELS[1].charIds.slice(0, 2), LEVELS[0].charIds[0]];
+  it('builds review quizzes with each pending character once, options from its own level (seeded)', () => {
+    const pending = [...LEVELS.flatMap((l) => l.charIds.slice(0, 1 + (l.id % 2))), LEVELS[0].charIds[0], LEVELS[9].charIds[0]];
+    const unique = new Set(pending).size;
     for (let seed = 1; seed <= 500; seed++) {
       const qs = buildReviewQuiz(pending, mulberry32(seed));
-      expect(qs).toHaveLength(5);
+      expect(qs).toHaveLength(unique);
+      expect(new Set(qs.map(promptOf)).size).toBe(qs.length);
+      for (const q of qs) {
+        const level = LEVELS.find((l) => l.charIds.includes(q.answer))!;
+        q.options.forEach((o) => expect(level.charIds).toContain(o));
+      }
       expect(new Set(qs.map((q) => `${q.answer}|${q.type}`)).size).toBe(qs.length);
       expect(new Set(qs.map((q) => q.answer)).size).toBe(qs.length);
       for (const q of qs) {
@@ -104,6 +139,21 @@ describe('drawCard', () => {
     }
     expect(Object.keys(owned)).toHaveLength(24);
     expect(drawCard(owned, true).duplicate).toBe(true);
+  });
+
+  it('gives the finale an epic-or-better new card while one is left, then falls back (seeded)', () => {
+    const floor = RARITY_ORDER.indexOf(FINALE_MIN_RARITY);
+    const premium = CARDS.filter((c) => RARITY_ORDER.indexOf(c.rarity) >= floor);
+    for (let seed = 1; seed <= 300; seed++) {
+      const owned: Record<string, number> = Object.fromEntries(CARDS.filter((c) => c.rarity === 'common').map((c) => [c.id, 1]));
+      const r = drawCard(owned, true, mulberry32(seed), FINALE_MIN_RARITY);
+      expect(r.duplicate).toBe(false);
+      expect(RARITY_ORDER.indexOf(r.card.rarity)).toBeGreaterThanOrEqual(floor);
+    }
+    const allPremium = Object.fromEntries(premium.map((c) => [c.id, 1]));
+    const r = drawCard(allPremium, true, mulberry32(1), FINALE_MIN_RARITY);
+    expect(r.duplicate).toBe(false);
+    expect(RARITY_ORDER.indexOf(r.card.rarity)).toBeLessThan(floor);
   });
 
   it('follows the rarity weights over 500 draws', () => {

@@ -13,6 +13,8 @@ export type DinoLook = {
   accent: string;
   features?: Feature[];
   mouth?: 'smile' | 'open';
+  /** Biped only: a posture other than standing. */
+  pose?: 'kick' | 'sit' | 'look';
 };
 
 const DARK = '#3a2e2a';
@@ -56,6 +58,7 @@ function Blush({ x, y }: { x: number; y: number }) {
 function Biped({ look, f }: { look: DinoLook; f: (k: Feature) => boolean }) {
   const { color: c, belly: b, accent: a } = look;
   const headR = f('bigHead') ? 1.15 : 1;
+  const pose = look.pose;
   return (
     <g>
       {f('sail') && (
@@ -66,20 +69,40 @@ function Biped({ look, f }: { look: DinoLook; f: (k: Feature) => boolean }) {
       )}
       <path d={f('longTail') ? 'M70 128 Q28 132 2 176 Q40 160 80 150 Z' : 'M70 128 Q32 138 14 172 Q42 160 80 150 Z'} fill={c} />
       {f('feathers') && <path d="M18 168 l-8 -6 l10 -2 l-6 -8 l12 3" fill={a} />}
-      <ellipse cx={82} cy={170} rx={14} ry={18} fill={c} style={{ filter: 'brightness(0.9)' }} />
-      <ellipse cx={116} cy={172} rx={15} ry={17} fill={c} />
-      <ellipse cx={80} cy={186} rx={16} ry={6} fill={c} />
-      <ellipse cx={118} cy={187} rx={17} ry={6} fill={c} />
+      {pose !== 'sit' && <ellipse cx={82} cy={170} rx={14} ry={18} fill={c} style={{ filter: 'brightness(0.9)' }} />}
+      {pose !== 'sit' && <ellipse cx={80} cy={186} rx={16} ry={6} fill={c} />}
+      {!pose || pose === 'look' ? (
+        <>
+          <ellipse cx={116} cy={172} rx={15} ry={17} fill={c} />
+          <ellipse cx={118} cy={187} rx={17} ry={6} fill={c} />
+        </>
+      ) : null}
       {f('sickle') && <path d="M126 184 q10 -14 2 -22 q2 12 -8 18z" fill="#fff" stroke={DARK} strokeWidth={1.5} />}
       <ellipse cx={98} cy={136} rx={40} ry={40} fill={c} />
       <ellipse cx={108} cy={144} rx={24} ry={28} fill={b} />
+      {pose === 'kick' && (
+        <g transform="rotate(-55 112 156)" stroke={DARK} strokeOpacity={0.2} strokeWidth={2}>
+          <ellipse cx={112} cy={174} rx={15} ry={22} fill={c} />
+          <ellipse cx={116} cy={196} rx={18} ry={7} fill={c} />
+        </g>
+      )}
+      {pose === 'sit' &&
+        [{ dx: 0, k: 0.9 }, { dx: 14, k: 1 }].map(({ dx, k }) => (
+          <g key={dx} transform={`translate(${dx} ${dx / 3})`} fill={c} style={{ filter: `brightness(${k})` }} stroke={DARK} strokeOpacity={0.18} strokeWidth={2}>
+            <ellipse cx={108} cy={164} rx={24} ry={13} />
+            <rect x={118} y={164} width={18} height={42} rx={9} />
+            <ellipse cx={133} cy={206} rx={14} ry={5.5} />
+          </g>
+        ))}
       {f('armor') && [70, 84, 98].map((x) => <circle key={x} cx={x} cy={104 + (x - 84) * (x - 84) * 0.01} r={6} fill={a} />)}
       {f('feathers') && <path d="M66 110 q-12 -6 -10 -18 q8 8 14 6 q-6 -10 0 -18 q6 12 12 12z" fill={a} />}
-      <g transform="rotate(25 132 128)">
-        <ellipse cx={132} cy={128} rx={f('bigClaws') ? 14 : 10} ry={5.5} fill={c} />
-        {f('bigClaws') && [0, 1, 2].map((i) => <path key={i} d={`M${144} ${124 + i * 4} q12 4 14 14`} stroke="#fff" strokeWidth={3} fill="none" strokeLinecap="round" />)}
-        {f('thumb') && <path d="M140 122 l8 -9 l-2 11z" fill="#fff" stroke={DARK} strokeWidth={1} />}
-      </g>
+      {pose !== 'look' && (
+        <g transform="rotate(25 132 128)">
+          <ellipse cx={132} cy={128} rx={f('bigClaws') ? 14 : 10} ry={5.5} fill={c} />
+          {f('bigClaws') && [0, 1, 2].map((i) => <path key={i} d={`M${144} ${124 + i * 4} q12 4 14 14`} stroke="#fff" strokeWidth={3} fill="none" strokeLinecap="round" />)}
+          {f('thumb') && <path d="M140 122 l8 -9 l-2 11z" fill="#fff" stroke={DARK} strokeWidth={1} />}
+        </g>
+      )}
       <g transform={`translate(128 78) scale(${headR}) translate(-128 -78)`}>
         {f('tubeCrest') && <path d="M118 56 Q92 26 62 34" stroke={a} strokeWidth={14} strokeLinecap="round" fill="none" />}
         {f('comb') && <path d="M104 58 Q118 14 146 52 Z" fill={a} />}
@@ -99,6 +122,17 @@ function Biped({ look, f }: { look: DinoLook; f: (k: Feature) => boolean }) {
         <circle cx={166} cy={83} r={2} fill={DARK} />
         {!f('bill') && <Mouth x={138} y={98} w={30} open={look.mouth === 'open'} teeth={f('teeth')} />}
       </g>
+      {pose === 'look' && (
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M116 126 Q180 122 180 88 Q180 64 150 58" stroke={DARK} strokeWidth={17} fill="none" />
+          <path d="M116 126 Q180 122 180 88 Q180 64 150 58" stroke={c} strokeWidth={13} fill="none" />
+          <g fill={c} stroke={DARK} strokeWidth={2.5}>
+            <rect x={110} y={44} width={74} height={16} rx={8} transform="rotate(-6 147 52)" />
+            <path d="M178 46 l8 -2 M180 52 l9 0" stroke={DARK} strokeWidth={2} />
+            <ellipse cx={128} cy={62} rx={8} ry={6} />
+          </g>
+        </g>
+      )}
     </g>
   );
 }
