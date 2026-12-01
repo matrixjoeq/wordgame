@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import manifest from '../content/audio-manifest.json';
 import { getSave } from './save';
 
 let speaking = false;
@@ -16,6 +17,76 @@ export function useSpeaking() {
     () => speaking,
   );
 }
+
+// ---- Bundled recordings (voice mode "natural") ----
+
+type Recording = { file: string; ms: number };
+const RECORDINGS = manifest.lines as Record<string, Recording>;
+const AUDIO_BASE = `${import.meta.env.BASE_URL}audio/`;
+
+export const RECORDED_VOICE = manifest.voice;
+export const hasRecording = (text: string) => text in RECORDINGS;
+
+// One shared element: iOS only lets an element play without a tap once it has
+// been played inside one, so reusing it keeps auto-read prompts working.
+let player: HTMLAudioElement | undefined;
+function getPlayer() {
+  if (!player && typeof Audio !== 'undefined') {
+    player = new Audio();
+    player.preload = 'auto';
+  }
+  return player;
+}
+
+let interruptPlayback: (() => void) | undefined;
+
+/** Resolves true when the clip played to the end (or was interrupted), false if it couldn't be played. */
+function playRecording(rec: Recording): Promise<boolean> {
+  const a = getPlayer();
+  if (!a) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (ok: boolean) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      a.removeEventListener('ended', onEnded);
+      a.removeEventListener('error', onError);
+      if (interruptPlayback === interrupt) interruptPlayback = undefined;
+      resolve(ok);
+    };
+    const onEnded = () => finish(true);
+    const onError = () => finish(false);
+    const interrupt = () => finish(true);
+    // Guard against a stalled network or a missing 'ended' event.
+    const timer = setTimeout(() => finish(true), rec.ms + 4000);
+    interruptPlayback?.();
+    interruptPlayback = interrupt;
+    a.addEventListener('ended', onEnded);
+    a.addEventListener('error', onError);
+    a.src = AUDIO_BASE + rec.file;
+    a.play().catch((e: DOMException) => finish(e.name === 'AbortError'));
+  });
+}
+
+function stopRecording() {
+  player?.pause();
+  interruptPlayback?.();
+}
+
+const warmed = new Set<string>();
+/** Fetch upcoming clips into the HTTP cache so playback starts instantly. */
+export function preloadSpeech(texts: string[]) {
+  if (getSave().voiceMode !== 'natural' || typeof fetch === 'undefined') return;
+  for (const t of texts) {
+    const rec = RECORDINGS[t];
+    if (!rec || warmed.has(rec.file)) continue;
+    warmed.add(rec.file);
+    fetch(AUDIO_BASE + rec.file).catch(() => warmed.delete(rec.file));
+  }
+}
+
+// ---- Web Speech (voice mode "system", and fallback for unrecorded text) ----
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
 let voices: SpeechSynthesisVoice[] = [];
@@ -37,17 +108,15 @@ export function pickVoice(mode: 'natural' | 'system') {
   return zh.find((v) => v.localService) ?? zh[0];
 }
 
-export function voiceDescription(mode: 'natural' | 'system') {
-  const v = pickVoice(mode);
-  return v ? v.name : '浏览器默认中文语音';
+export function systemVoiceName() {
+  return pickVoice('system')?.name ?? '浏览器默认中文语音';
 }
 
 let token = 0;
 
-function speakOne(text: string, myToken: number): Promise<void> {
+function speakSynth(text: string, mode: 'natural' | 'system', myToken: number): Promise<void> {
   return new Promise((resolve) => {
-    const mode = getSave().voiceMode;
-    if (!synth || mode === 'mute' || myToken !== token) return resolve();
+    if (!synth || myToken !== token) return resolve();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN';
     const v = pickVoice(mode);
@@ -69,30 +138,67 @@ function speakOne(text: string, myToken: number): Promise<void> {
   });
 }
 
+async function speakOne(text: string, myToken: number) {
+  const mode = getSave().voiceMode;
+  if (mode === 'mute' || myToken !== token) return;
+  if (mode === 'natural') {
+    const rec = RECORDINGS[text];
+    if (rec && (await playRecording(rec))) return;
+    if (myToken !== token) return;
+  }
+  await speakSynth(text, mode, myToken);
+}
+
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Speak a sequence of phrases; any new call interrupts the previous one. */
 export async function speak(...texts: string[]) {
   const my = ++token;
+  stopRecording();
   synth?.cancel();
   if (getSave().voiceMode === 'mute') {
     setSpeaking(false);
     return;
   }
   setSpeaking(true);
-  for (const t of texts) {
+  for (const [i, t] of texts.entries()) {
     if (my !== token) return;
     await speakOne(t, my);
-    await wait(250);
+    if (i < texts.length - 1) await wait(220);
   }
   if (my === token) setSpeaking(false);
 }
 
 export function stopSpeaking() {
   token++;
+  stopRecording();
   synth?.cancel();
   setSpeaking(false);
 }
+
+// ---- Autoplay unlock ----
+
+let unlocked = false;
+/** Prime audio output on the first tap so later, timer-driven speech is allowed (iOS Safari, Chrome autoplay policy). */
+export function installAudioUnlock() {
+  if (typeof window === 'undefined') return;
+  const events = ['touchend', 'click', 'keydown'] as const;
+  const unlock = () => {
+    if (unlocked) return;
+    unlocked = true;
+    events.forEach((e) => window.removeEventListener(e, unlock, true));
+    const a = getPlayer();
+    if (a && a.paused) {
+      a.src = AUDIO_BASE + manifest.silence;
+      a.play().catch(() => {});
+    }
+    if (synth && getSave().voiceMode === 'system') synth.speak(new SpeechSynthesisUtterance(''));
+    ac();
+  };
+  events.forEach((e) => window.addEventListener(e, unlock, true));
+}
+
+// ---- Sound effects ----
 
 let ctx: AudioContext | undefined;
 function ac() {

@@ -3,6 +3,7 @@ import { CardBack, DinoCardView } from '../components/DinoCardView';
 import { ArrowLeft, CloseIcon } from '../components/icons';
 import { CARDS, type DinoCard } from '../content/cards';
 import { RARITY_INFO, RARITY_ORDER, type Rarity } from '../content/content';
+import { cardLine } from '../content/lines';
 import { sfx, speak } from '../lib/audio';
 import { useSave } from '../lib/save';
 import type { Nav } from '../App';
@@ -44,7 +45,7 @@ export function Codex({ go }: { go: Nav }) {
         {shown.map((c) => {
           const n = save.ownedCards[c.id];
           return n ? (
-            <button key={c.id} className="codex-cell" onClick={() => { sfx('flip'); setOpen(c); speak(c.name, c.trait); }}>
+            <button key={c.id} className="codex-cell" onClick={() => { sfx('flip'); setOpen(c); speak(cardLine(c)); }}>
               <DinoCardView card={c} count={n} />
               <span className="cell-label">{c.name}</span>
             </button>

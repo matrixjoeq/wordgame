@@ -1,13 +1,22 @@
 import { useMemo, useState } from 'react';
 import { CHARS, LEVELS, levelById } from '../content/content';
 import { CARDS } from '../content/cards';
-import { pickVoice, speak, voiceDescription } from '../lib/audio';
+import { line } from '../content/lines';
+import { RECORDED_VOICE, pickVoice, speak, stopSpeaking, systemVoiceName } from '../lib/audio';
 import { shuffle } from '../lib/game';
 import { pendingWrong, resetSave, updateSave, useSave, type VoiceMode } from '../lib/save';
 import { CloseIcon, SpeakerIcon } from './icons';
 import { VOICE_LABEL } from './TopBar';
 
 export type Focus = { levelId?: number; charId?: string };
+
+const VOICE_NAMES: Record<string, string> = {
+  'zh-CN-XiaoxiaoNeural': '晓晓',
+  'zh-CN-XiaoyiNeural': '晓伊',
+  'zh-CN-YunxiaNeural': '云夏',
+  'zh-CN-YunxiNeural': '云希',
+};
+const RECORDED_VOICE_LABEL = VOICE_NAMES[RECORDED_VOICE] ?? RECORDED_VOICE;
 
 let gatePassedAt = 0;
 const GATE_MS = 5 * 60 * 1000;
@@ -75,7 +84,8 @@ export function ParentModal({ focus, onClose }: { focus: Focus; onClose: () => v
 
   const setVoice = (m: VoiceMode) => {
     updateSave((s) => ({ ...s, voiceMode: m }));
-    if (m !== 'mute') setTimeout(() => speak('小恐龙', '我们一起来认字吧'), 50);
+    if (m !== 'mute') setTimeout(() => speak(line('voiceDemo')), 50);
+    else stopSpeaking();
   };
 
   return (
@@ -127,8 +137,10 @@ export function ParentModal({ focus, onClose }: { focus: Focus; onClose: () => v
               <p className="muted small">
                 {save.voiceMode === 'mute'
                   ? '已静音（语音与音效都关闭）。'
-                  : `当前使用：${voiceDescription(save.voiceMode)}${save.voiceMode === 'natural' ? '，语速放慢、音调更活泼' : '，标准语速'}。`}
-                {!hasZh && save.voiceMode !== 'mute' && ' 本设备未检测到中文语音包，朗读可能无声，可在系统设置中安装中文语音。'}
+                  : save.voiceMode === 'natural'
+                    ? `当前使用：内置真人风格配音（${RECORDED_VOICE_LABEL}），所有设备听起来都一样，不需要安装语音包。`
+                    : `当前使用：设备自带朗读（${systemVoiceName()}），声音因设备而异。`}
+                {!hasZh && save.voiceMode === 'system' && ' 本设备未检测到中文语音包，朗读可能无声，可在系统设置中安装中文语音，或切换到「自然语音」。'}
               </p>
             </section>
 

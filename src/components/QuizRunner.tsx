@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { DinoG, MASCOT } from '../art/Dino';
 import { ListenScene, Scene } from '../art/Scenes';
 import { CHARS } from '../content/content';
-import { sfx, speak, stopSpeaking, useSpeaking } from '../lib/audio';
+import { LINES, callout, line } from '../content/lines';
+import { preloadSpeech, sfx, speak, stopSpeaking, useSpeaking } from '../lib/audio';
 import type { Question } from '../lib/game';
 import { addUnique, updateSave } from '../lib/save';
 import { ArrowLeft, ArrowRight, SpeakerIcon } from './icons';
@@ -10,11 +11,12 @@ import { Confetti } from './Confetti';
 
 export type QuizResult = { correct: number; total: number; wrongIds: string[] };
 
-function promptFor(q: Question) {
+/** The first time a question is asked it gets a friendly lead-in; replays go straight to the point. */
+function promptFor(q: Question, intro: boolean) {
   const c = CHARS[q.answer];
-  if (q.type === 'listen_char') return [c.hanzi, c.word, c.hanzi];
-  if (q.type === 'listen_sentence') return [c.sentence];
-  return ['看一看，是哪个字？'];
+  if (q.type === 'listen_char') return [...(intro ? [line('findChar')] : []), c.hanzi, callout(c)];
+  if (q.type === 'listen_sentence') return [...(intro ? [line('findInSentence')] : []), c.sentence];
+  return [line('seeImage')];
 }
 
 export function QuizRunner({
@@ -43,11 +45,24 @@ export function QuizRunner({
 
   useEffect(() => {
     onFocus(q.answer);
-    const t = setTimeout(() => speak(...promptFor(q)), 350);
+    const t = setTimeout(() => speak(...promptFor(q, true)), 350);
+    const nextQ = questions[idx + 1];
+    if (nextQ) preloadSpeech(promptFor(nextQ, false));
     return () => clearTimeout(t);
   }, [idx]);
 
-  useEffect(() => () => stopSpeaking(), []);
+  useEffect(() => {
+    preloadSpeech([...LINES.praise, ...LINES.tryAgain, ...LINES.findChar, ...LINES.findInSentence, ...LINES.seeImage]);
+  }, []);
+
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      stopSpeaking();
+    };
+  }, []);
 
   const next = useCallback(
     (c: number, w: string[]) => {
@@ -79,8 +94,10 @@ export function QuizRunner({
         if (!missedThisRun && wrong[q.answer] && !wrong[q.answer].cleared) wrong[q.answer] = { ...wrong[q.answer], cleared: true };
         return { ...s, stars: s.stars + 1, knownChars: addUnique(s.knownChars, q.answer), wrongChars: wrong };
       });
-      speak('真棒！');
-      setTimeout(() => next(c, wrongIds), 1300);
+      const minPause = new Promise((r) => setTimeout(r, 1300));
+      Promise.all([speak(line('praise')), minPause]).then(() => {
+        if (mounted.current) next(c, wrongIds);
+      });
     } else {
       sfx('wrong');
       const w = addUnique(wrongIds, q.answer);
@@ -90,13 +107,14 @@ export function QuizRunner({
         const prev = s.wrongChars[q.answer];
         return { ...s, wrongChars: { ...s.wrongChars, [q.answer]: { count: (prev?.count ?? 0) + 1, lastAt: Date.now(), cleared: false } } };
       });
-      setTimeout(() => speak('我们再看一看', ans.hanzi, ans.word, ans.memoryHint), 500);
+      preloadSpeech([ans.hanzi, callout(ans), ans.memoryHint]);
+      setTimeout(() => speak(line('tryAgain'), ans.hanzi, callout(ans), ans.memoryHint), 500);
     }
   };
 
   const replay = () => {
-    if (phase === 'relearn') speak(ans.hanzi, ans.word, ans.memoryHint);
-    else speak(...promptFor(q));
+    if (phase === 'relearn') speak(ans.hanzi, callout(ans), ans.memoryHint);
+    else speak(...promptFor(q, false));
   };
 
   return (

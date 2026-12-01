@@ -61,8 +61,11 @@ for (let q = 0; q < 8; q++) {
     await pause(900);
   } else {
     if (q === 2) await page.screenshot({ path: `${SHOTS}/03b-quiz-question.png` });
+    const count = await page.locator('.page-count').innerText();
     await page.locator('.opt[data-ok]').click();
-    await pause(1700);
+    // The next question comes once the praise line has finished playing.
+    await page.waitForFunction((c) => document.querySelector('.reward-title') || document.querySelector('.page-count')?.textContent !== c, count, { timeout: 8000 });
+    await pause(400);
   }
 }
 assert.equal(types.size, 3, 'all three question types appear');

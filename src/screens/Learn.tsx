@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Scene } from '../art/Scenes';
 import { ArrowLeft, ArrowRight, BulbIcon, EyeIcon, EyeOffIcon, RepeatIcon, SpeakerIcon } from '../components/icons';
 import { CHARS, levelById } from '../content/content';
-import { sfx, speak, stopSpeaking, useSpeaking } from '../lib/audio';
+import { preloadSpeech, sfx, speak, stopSpeaking, useSpeaking } from '../lib/audio';
 import { addUnique, getSave, pendingWrong, updateSave, useSave } from '../lib/save';
 import type { Nav } from '../App';
 
@@ -33,6 +33,9 @@ export function Learn({ levelId, go, onFocus }: { levelId: number; go: Nav; onFo
     onFocus(card.id);
     setHidden(false);
     const t = setTimeout(() => speak(c.hanzi, c.word), 400);
+    preloadSpeech([c.hanzi, c.word, c.sentence, c.memoryHint]);
+    const nextCard = cards[idx + 1];
+    if (nextCard) preloadSpeech([CHARS[nextCard.id].hanzi, CHARS[nextCard.id].word]);
     return () => clearTimeout(t);
   }, [idx]);
 
