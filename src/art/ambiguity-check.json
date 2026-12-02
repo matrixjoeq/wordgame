@@ -1,5 +1,5 @@
 {
- "method": "Calibrated blind test: a fresh judge sees only the level's 5 pictures (shuffled, unlabelled, framed as in the quiz) and the 5 characters, and estimates how many of 100 five-year-olds would pick each character. A pair is plausible at 10-29% or if a teacher would accept it, likely at 30%+. picture is a fingerprint of the SVG that was judged; round is the blind-test round it comes from.",
+ "method": "Calibrated blind test: a fresh judge sees only the level's 5 pictures (shuffled, unlabelled, framed as in the quiz) and the 5 characters, and estimates how many of 100 five-year-olds would pick each character. A pair is plausible at 10-29% or if a teacher would accept it, likely at 30%+. picture is a fingerprint of the SVG that was judged; round is the blind-test round it comes from (round 8 re-judged every picture whose dinosaur species or colour changed).",
  "pictures": {
   "da": {
    "hanzi": "大",
@@ -13,11 +13,11 @@
   "xiao": {
    "hanzi": "小",
    "level": 1,
-   "round": 6,
-   "picture": "231bb910",
+   "round": 8,
+   "picture": "43e5a7c2",
    "picked": "小",
-   "pct": { "小": 72, "大": 8, "口": 8, "人": 7, "手": 5 },
-   "others": { "大": "no", "口": "no", "人": "no", "手": "no" }
+   "pct": { "小": 80, "大": 6, "人": 5, "口": 5, "手": 4 },
+   "others": { "大": "no", "人": "no", "口": "no", "手": "no" }
   },
   "ren": {
    "hanzi": "人",
@@ -49,47 +49,47 @@
   "shan": {
    "hanzi": "山",
    "level": 2,
-   "round": 4,
-   "picture": "a616efa7",
+   "round": 8,
+   "picture": "4b18c837",
    "picked": "山",
-   "pct": { "山": 95, "水": 1, "木": 0, "火": 0, "土": 4 },
-   "others": { "水": "no", "木": "no", "火": "no", "土": "no" }
+   "pct": { "山": 92, "土": 3, "火": 2, "水": 2, "木": 1 },
+   "others": { "土": "no", "火": "no", "水": "no", "木": "no" }
   },
   "shui": {
    "hanzi": "水",
    "level": 2,
-   "round": 4,
-   "picture": "82d09d28",
+   "round": 8,
+   "picture": "ce37e51e",
    "picked": "水",
-   "pct": { "山": 1, "水": 93, "木": 0, "火": 0, "土": 6 },
-   "others": { "山": "no", "木": "no", "火": "no", "土": "no" }
+   "pct": { "水": 92, "土": 4, "山": 2, "木": 1, "火": 1 },
+   "others": { "土": "no", "山": "no", "木": "no", "火": "no" }
   },
   "mu": {
    "hanzi": "木",
    "level": 2,
-   "round": 4,
-   "picture": "b6131c37",
+   "round": 8,
+   "picture": "365e362a",
    "picked": "木",
-   "pct": { "山": 3, "水": 1, "木": 91, "火": 1, "土": 4 },
-   "others": { "山": "no", "水": "no", "火": "no", "土": "no" }
+   "pct": { "木": 92, "土": 4, "山": 2, "火": 1, "水": 1 },
+   "others": { "土": "no", "山": "no", "火": "no", "水": "no" }
   },
   "huo": {
    "hanzi": "火",
    "level": 2,
-   "round": 4,
-   "picture": "a3d15154",
+   "round": 8,
+   "picture": "708a7bc0",
    "picked": "火",
-   "pct": { "山": 2, "水": 0, "木": 1, "火": 95, "土": 2 },
-   "others": { "山": "no", "水": "no", "木": "no", "土": "no" }
+   "pct": { "火": 94, "土": 3, "山": 1, "木": 1, "水": 1 },
+   "others": { "土": "no", "山": "no", "木": "no", "水": "no" }
   },
   "tu": {
    "hanzi": "土",
    "level": 2,
-   "round": 4,
-   "picture": "f9a9949c",
+   "round": 8,
+   "picture": "f4be2ab1",
    "picked": "土",
-   "pct": { "山": 7, "水": 1, "木": 1, "火": 1, "土": 90 },
-   "others": { "山": "no", "水": "no", "木": "no", "火": "no" }
+   "pct": { "土": 85, "山": 7, "火": 3, "水": 3, "木": 2 },
+   "others": { "山": "no", "火": "no", "水": "no", "木": "no" }
   },
   "ri": {
    "hanzi": "日",
@@ -103,11 +103,11 @@
   "yue": {
    "hanzi": "月",
    "level": 3,
-   "round": 6,
-   "picture": "94e3b142",
+   "round": 8,
+   "picture": "9fe93aa6",
    "picked": "月",
-   "pct": { "月": 95, "天": 2, "地": 1, "日": 1, "云": 1 },
-   "others": { "天": "no", "地": "no", "日": "no", "云": "no" }
+   "pct": { "月": 91, "天": 4, "日": 3, "地": 1, "云": 1 },
+   "others": { "天": "no", "日": "no", "地": "no", "云": "no" }
   },
   "tian": {
    "hanzi": "天",
@@ -121,11 +121,11 @@
   "di": {
    "hanzi": "地",
    "level": 3,
-   "round": 6,
-   "picture": "a246666d",
+   "round": 8,
+   "picture": "88f4cc01",
    "picked": "地",
-   "pct": { "地": 78, "天": 7, "云": 6, "日": 6, "月": 3 },
-   "others": { "天": "no", "云": "no", "日": "no", "月": "no" }
+   "pct": { "地": 76, "日": 8, "天": 6, "云": 6, "月": 4 },
+   "others": { "日": "no", "天": "no", "云": "no", "月": "no" }
   },
   "yun": {
    "hanzi": "云",
@@ -139,20 +139,20 @@
   "ba": {
    "hanzi": "爸",
    "level": 4,
-   "round": 7,
-   "picture": "1cd433d7",
+   "round": 8,
+   "picture": "c050e743",
    "picked": "爸",
-   "pct": { "爸": 91, "我": 4, "你": 2, "妈": 1, "家": 2 },
-   "others": { "我": "no", "你": "no", "妈": "no", "家": "no" }
+   "pct": { "爸": 88, "我": 5, "家": 3, "妈": 2, "你": 2 },
+   "others": { "我": "no", "家": "no", "妈": "no", "你": "no" }
   },
   "ma": {
    "hanzi": "妈",
    "level": 4,
-   "round": 7,
-   "picture": "d21a62b6",
+   "round": 8,
+   "picture": "cdc958ed",
    "picked": "妈",
-   "pct": { "妈": 91, "我": 4, "你": 2, "爸": 1, "家": 2 },
-   "others": { "我": "no", "你": "no", "爸": "no", "家": "no" }
+   "pct": { "妈": 90, "我": 5, "爸": 2, "你": 2, "家": 1 },
+   "others": { "我": "no", "爸": "no", "你": "no", "家": "no" }
   },
   "wo": {
    "hanzi": "我",
@@ -184,11 +184,11 @@
   "tou": {
    "hanzi": "头",
    "level": 5,
-   "round": 4,
-   "picture": "084a4bee",
+   "round": 8,
+   "picture": "c9064743",
    "picked": "头",
-   "pct": { "头": 80, "耳": 8, "牙": 4, "足": 2, "心": 6 },
-   "others": { "耳": "no", "牙": "no", "足": "no", "心": "no" }
+   "pct": { "头": 88, "耳": 4, "牙": 4, "心": 2, "足": 2 },
+   "others": { "耳": "no", "牙": "no", "心": "no", "足": "no" }
   },
   "er3": {
    "hanzi": "耳",
@@ -211,137 +211,137 @@
   "zu": {
    "hanzi": "足",
    "level": 5,
-   "round": 4,
-   "picture": "8d5180e1",
+   "round": 8,
+   "picture": "1f274807",
    "picked": "足",
-   "pct": { "头": 5, "耳": 2, "牙": 3, "足": 87, "心": 3 },
+   "pct": { "足": 95, "头": 3, "耳": 0, "牙": 0, "心": 2 },
    "others": { "头": "no", "耳": "no", "牙": "no", "心": "no" }
   },
   "xin": {
    "hanzi": "心",
    "level": 5,
-   "round": 4,
-   "picture": "ea2737af",
+   "round": 8,
+   "picture": "0c1a714e",
    "picked": "心",
-   "pct": { "头": 4, "耳": 1, "牙": 1, "足": 1, "心": 93 },
+   "pct": { "心": 96, "头": 2, "耳": 0, "牙": 1, "足": 1 },
    "others": { "头": "no", "耳": "no", "牙": "no", "足": "no" }
   },
   "yu3": {
    "hanzi": "雨",
    "level": 6,
-   "round": 4,
-   "picture": "555908bf",
+   "round": 8,
+   "picture": "569e0f9d",
    "picked": "雨",
-   "pct": { "雨": 94, "风": 3, "花": 1, "鸟": 0, "虫": 2 },
+   "pct": { "雨": 95, "风": 2, "花": 1, "鸟": 1, "虫": 1 },
    "others": { "风": "no", "花": "no", "鸟": "no", "虫": "no" }
   },
   "feng": {
    "hanzi": "风",
    "level": 6,
-   "round": 4,
-   "picture": "209313b4",
+   "round": 8,
+   "picture": "ca30f8fd",
    "picked": "风",
-   "pct": { "雨": 2, "风": 91, "花": 3, "鸟": 3, "虫": 1 },
+   "pct": { "风": 93, "雨": 3, "花": 2, "鸟": 1, "虫": 1 },
    "others": { "雨": "no", "花": "no", "鸟": "no", "虫": "no" }
   },
   "hua": {
    "hanzi": "花",
    "level": 6,
-   "round": 4,
-   "picture": "007026d9",
+   "round": 8,
+   "picture": "86b21918",
    "picked": "花",
-   "pct": { "雨": 0, "风": 1, "花": 97, "鸟": 0, "虫": 2 },
-   "others": { "雨": "no", "风": "no", "鸟": "no", "虫": "no" }
+   "pct": { "花": 95, "虫": 2, "鸟": 1, "风": 1, "雨": 1 },
+   "others": { "虫": "no", "鸟": "no", "风": "no", "雨": "no" }
   },
   "niao": {
    "hanzi": "鸟",
    "level": 6,
-   "round": 4,
-   "picture": "5ff83331",
+   "round": 8,
+   "picture": "a9e48e25",
    "picked": "鸟",
-   "pct": { "雨": 0, "风": 1, "花": 1, "鸟": 97, "虫": 1 },
-   "others": { "雨": "no", "风": "no", "花": "no", "虫": "no" }
+   "pct": { "鸟": 94, "虫": 2, "花": 2, "风": 1, "雨": 1 },
+   "others": { "虫": "no", "花": "no", "风": "no", "雨": "no" }
   },
   "chong": {
    "hanzi": "虫",
    "level": 6,
-   "round": 4,
-   "picture": "a3b7738a",
+   "round": 8,
+   "picture": "8007d3f8",
    "picked": "虫",
-   "pct": { "雨": 0, "风": 1, "花": 4, "鸟": 1, "虫": 94 },
-   "others": { "雨": "no", "风": "no", "花": "no", "鸟": "no" }
+   "pct": { "虫": 94, "花": 3, "鸟": 1, "风": 1, "雨": 1 },
+   "others": { "花": "no", "鸟": "no", "风": "no", "雨": "no" }
   },
   "xue": {
    "hanzi": "雪",
    "level": 7,
-   "round": 4,
-   "picture": "d9209a5e",
+   "round": 8,
+   "picture": "18ebf6c8",
    "picked": "雪",
-   "pct": { "雪": 94, "冰": 5, "鱼": 0, "贝": 0, "石": 1 },
-   "others": { "冰": "no", "鱼": "no", "贝": "no", "石": "no" }
+   "pct": { "雪": 94, "冰": 5, "石": 1, "鱼": 0, "贝": 0 },
+   "others": { "冰": "no", "石": "no", "鱼": "no", "贝": "no" }
   },
   "bing": {
    "hanzi": "冰",
    "level": 7,
-   "round": 4,
-   "picture": "9db05af0",
+   "round": 8,
+   "picture": "14f456ec",
    "picked": "冰",
-   "pct": { "雪": 6, "冰": 84, "鱼": 1, "贝": 1, "石": 8 },
-   "others": { "雪": "no", "鱼": "no", "贝": "no", "石": "no" }
+   "pct": { "冰": 87, "雪": 9, "石": 3, "鱼": 1, "贝": 0 },
+   "others": { "雪": "no", "石": "no", "鱼": "no", "贝": "no" }
   },
   "yu2": {
    "hanzi": "鱼",
    "level": 7,
-   "round": 4,
-   "picture": "c2f54f9c",
+   "round": 8,
+   "picture": "aef68312",
    "picked": "鱼",
-   "pct": { "雪": 1, "冰": 1, "鱼": 95, "贝": 2, "石": 1 },
-   "others": { "雪": "no", "冰": "no", "贝": "no", "石": "no" }
+   "pct": { "鱼": 97, "贝": 1, "石": 1, "冰": 1, "雪": 0 },
+   "others": { "贝": "no", "石": "no", "冰": "no", "雪": "no" }
   },
   "bei": {
    "hanzi": "贝",
    "level": 7,
-   "round": 4,
-   "picture": "ecda2542",
+   "round": 8,
+   "picture": "a783eea5",
    "picked": "贝",
-   "pct": { "雪": 0, "冰": 1, "鱼": 4, "贝": 92, "石": 3 },
-   "others": { "雪": "no", "冰": "no", "鱼": "no", "石": "no" }
+   "pct": { "贝": 95, "鱼": 2, "石": 2, "冰": 1, "雪": 0 },
+   "others": { "鱼": "no", "石": "no", "冰": "no", "雪": "no" }
   },
   "shi": {
    "hanzi": "石",
    "level": 7,
-   "round": 4,
-   "picture": "6da59cc5",
+   "round": 8,
+   "picture": "397b9404",
    "picked": "石",
-   "pct": { "雪": 2, "冰": 4, "鱼": 2, "贝": 2, "石": 90 },
-   "others": { "雪": "no", "冰": "no", "鱼": "no", "贝": "no" }
+   "pct": { "石": 93, "贝": 3, "鱼": 2, "冰": 2, "雪": 0 },
+   "others": { "贝": "no", "鱼": "no", "冰": "no", "雪": "no" }
   },
   "fei": {
    "hanzi": "飞",
    "level": 8,
-   "round": 4,
-   "picture": "5c28cbf2",
+   "round": 8,
+   "picture": "829d662e",
    "picked": "飞",
-   "pct": { "飞": 95, "站": 1, "坐": 1, "吃": 1, "看": 2 },
-   "others": { "站": "no", "坐": "no", "吃": "no", "看": "no" }
+   "pct": { "飞": 94, "看": 3, "站": 1, "坐": 1, "吃": 1 },
+   "others": { "看": "no", "站": "no", "坐": "no", "吃": "no" }
   },
   "zhan": {
    "hanzi": "站",
    "level": 8,
-   "round": 4,
-   "picture": "af3f91bf",
+   "round": 8,
+   "picture": "3c05d1bc",
    "picked": "站",
-   "pct": { "飞": 2, "站": 80, "坐": 8, "吃": 2, "看": 8 },
-   "others": { "飞": "no", "坐": "no", "吃": "no", "看": "no" }
+   "pct": { "站": 86, "看": 7, "坐": 4, "吃": 2, "飞": 1 },
+   "others": { "看": "no", "坐": "no", "吃": "no", "飞": "no" }
   },
   "zuo": {
    "hanzi": "坐",
    "level": 8,
-   "round": 4,
-   "picture": "a9d3fe85",
+   "round": 8,
+   "picture": "aa016194",
    "picked": "坐",
-   "pct": { "飞": 1, "站": 6, "坐": 88, "吃": 2, "看": 3 },
-   "others": { "飞": "no", "站": "no", "吃": "no", "看": "no" }
+   "pct": { "坐": 86, "站": 8, "看": 4, "飞": 1, "吃": 1 },
+   "others": { "站": "no", "看": "no", "飞": "no", "吃": "no" }
   },
   "chi": {
    "hanzi": "吃",
@@ -355,11 +355,11 @@
   "kan": {
    "hanzi": "看",
    "level": 8,
-   "round": 4,
-   "picture": "e8678c08",
+   "round": 8,
+   "picture": "0bbd183b",
    "picked": "看",
-   "pct": { "飞": 1, "站": 3, "坐": 1, "吃": 1, "看": 94 },
-   "others": { "飞": "no", "站": "no", "坐": "no", "吃": "no" }
+   "pct": { "看": 91, "站": 5, "飞": 2, "坐": 1, "吃": 1 },
+   "others": { "站": "no", "飞": "no", "坐": "no", "吃": "no" }
   },
   "ma3": {
    "hanzi": "马",
@@ -382,29 +382,29 @@
   "cao": {
    "hanzi": "草",
    "level": 9,
-   "round": 4,
-   "picture": "04e4ec5c",
+   "round": 8,
+   "picture": "0b46363b",
    "picked": "草",
-   "pct": { "马": 3, "羊": 2, "草": 88, "星": 1, "田": 6 },
-   "others": { "马": "no", "羊": "no", "星": "no", "田": "no" }
+   "pct": { "草": 92, "田": 4, "马": 2, "羊": 1, "星": 1 },
+   "others": { "田": "no", "马": "no", "羊": "no", "星": "no" }
   },
   "xing": {
    "hanzi": "星",
    "level": 9,
-   "round": 4,
-   "picture": "d58b8956",
+   "round": 8,
+   "picture": "c51537a6",
    "picked": "星",
-   "pct": { "马": 1, "羊": 1, "草": 1, "星": 96, "田": 1 },
-   "others": { "马": "no", "羊": "no", "草": "no", "田": "no" }
+   "pct": { "星": 94, "马": 3, "草": 1, "羊": 1, "田": 1 },
+   "others": { "马": "no", "草": "no", "羊": "no", "田": "no" }
   },
   "tian2": {
    "hanzi": "田",
    "level": 9,
-   "round": 4,
-   "picture": "b132b69f",
+   "round": 8,
+   "picture": "5ea25f2c",
    "picked": "田",
-   "pct": { "马": 2, "羊": 3, "草": 8, "星": 2, "田": 85 },
-   "others": { "马": "no", "羊": "no", "草": "no", "星": "no" }
+   "pct": { "田": 88, "草": 8, "马": 2, "羊": 1, "星": 1 },
+   "others": { "草": "no", "马": "no", "羊": "no", "星": "no" }
   },
   "yi": {
    "hanzi": "一",
@@ -418,10 +418,10 @@
   "er4": {
    "hanzi": "二",
    "level": 10,
-   "round": 4,
-   "picture": "d79315a2",
+   "round": 8,
+   "picture": "2ca6f17e",
    "picked": "二",
-   "pct": { "一": 3, "二": 88, "三": 1, "四": 7, "五": 1 },
+   "pct": { "一": 3, "二": 92, "三": 2, "四": 2, "五": 1 },
    "others": { "一": "no", "三": "no", "四": "no", "五": "no" }
   },
   "san": {
