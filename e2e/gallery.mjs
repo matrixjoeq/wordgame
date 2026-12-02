@@ -21,6 +21,7 @@ await tablet.goto(URL); await tablet.waitForTimeout(700);
 const levels = ['大小与身体', '山水与森林', '日月与天空', '家人与我'];
 for (const [li, name] of levels.entries()) {
   await tablet.getByText(name).first().click();
+  await tablet.getByLabel('开始认字').click();
   for (let i = 0; i < 5; i++) {
     await tablet.waitForTimeout(450);
     await tablet.locator('.scene-card').screenshot({ path: `${out}/scene-${li + 1}-${i + 1}.png` });

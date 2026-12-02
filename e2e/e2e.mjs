@@ -31,6 +31,7 @@ log('home: level 1 open, 2-10 locked, five islands, no placeholders');
 
 // Learn
 await page.getByText('大小与身体').first().click();
+await page.getByLabel('开始认字').click();
 await pause(1500);
 await page.getByLabel('听短句').click();
 await pause(800);
@@ -47,7 +48,7 @@ for (let i = 0; i < 4; i++) {
 log('learn: 5 cards, eye toggle, sentence audio');
 
 // Quiz: answer question 1 wrong, the rest right
-await page.getByText('闯一闯').click();
+await page.getByRole('button', { name: '闯一闯' }).click();
 await pause(1200);
 const types = new Set();
 for (let q = 0; q < 8; q++) {
@@ -140,6 +141,7 @@ log('reload: stars, completion, cards, unlock and voice persisted');
 
 // Resurfacing: level 2 learn starts with a review card of the missed char
 await page.getByText('山水与森林').first().click();
+await page.getByLabel('开始认字').click();
 await pause(1200);
 assert.equal(await page.locator('.egg.review').count(), 1, 'review card inserted');
 assert.equal(await page.locator('.review-badge').count(), 1);
@@ -170,11 +172,17 @@ await phone.evaluate(() => localStorage.setItem('dino-literacy-save', JSON.strin
 await phone.reload();
 await phone.waitForTimeout(800);
 await phone.getByText('日月与天空').first().click();
+await phone.getByLabel('开始认字').click();
 for (let i = 0; i < 4; i++) { await phone.waitForTimeout(300); await phone.getByLabel('下一张').click(); }
-await phone.getByText('闯一闯').click();
+await phone.getByRole('button', { name: '闯一闯' }).click();
 await phone.waitForTimeout(900);
 await phone.screenshot({ path: `${SHOTS}/10-phone-quiz.png` });
-for (let i = 0; i < 8; i++) { await phone.locator('.opt[data-ok]').click(); await phone.waitForTimeout(1500); }
+for (let i = 0; i < 8; i++) {
+  const count = await phone.locator('.page-count').innerText();
+  await phone.locator('.opt[data-ok]').click();
+  await phone.waitForFunction((c) => document.querySelector('.reward-title') || document.querySelector('.page-count')?.textContent !== c, count, { timeout: 8000 });
+  await phone.waitForTimeout(300);
+}
 await phone.locator('.flip-wrap').click();
 await phone.waitForTimeout(1800);
 await phone.screenshot({ path: `${SHOTS}/11-phone-reward.png`, fullPage: true });

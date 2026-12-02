@@ -151,9 +151,14 @@ export function ParentModal({ focus, onClose }: { focus: Focus; onClose: () => v
                 <input type="checkbox" checked={save.showHints} onChange={(e) => updateSave((s) => ({ ...s, showHints: e.target.checked }))} />
                 在学习页显示「记一记」提示文字（方便家长念给孩子听）
               </label>
+              <label className="switch-row">
+                <input type="checkbox" checked={save.showCaptions} onChange={(e) => updateSave((s) => ({ ...s, showCaptions: e.target.checked }))} />
+                显示引导语字幕（关卡故事、过渡语等，点一下字幕可跳过）
+              </label>
               <ul className="howto">
                 <li>图片右下角喇叭：听短句；点大字：听单字；词语旁小喇叭：听词语；灯泡：听「记一记」。</li>
                 <li>图片左下角眼睛：遮住大字，让孩子看图猜一猜。</li>
+                <li>每关先讲一段小故事，每个字出现时会说一句它和故事的关系；引导语播放时点一下字幕（或「跳过」）就能直接往下走。静音时字幕会多停留一会儿，方便家长念。</li>
                 <li>答错的字会进「错字复习站」，下次学习时也会先复习一遍。</li>
                 <li>每关第一次通关必得一张新恐龙卡（最后一关必得史诗或更稀有的卡），卡已集齐时改为普通抽卡；重玩通关或用 10 颗星星可以再抽，抽到重复卡会在图鉴里累计张数（如「×2」），并换 3 颗星星。</li>
               </ul>

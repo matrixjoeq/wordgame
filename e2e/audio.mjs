@@ -46,10 +46,13 @@ await page.evaluate(() => localStorage.clear());
 await page.reload();
 await pause(800);
 
-// First tap opens level 1; the card's auto-read (timer-driven, not in the tap) must still play.
+// First tap opens level 1; the story intro and the card's auto-read (timer-driven, not in the tap) must still play.
 await page.getByText('大小与身体').first().click();
-await pause(3500);
+await page.waitForSelector('.big-hanzi', { timeout: 20000 });
+await pause(6500);
 let log = await audioLog();
+assert.ok(played(log).some((s) => s.startsWith('story-1-intro.')), 'story intro played');
+assert.ok(played(log).some((s) => s.startsWith('story-1-da.')), 'story line for 大 played');
 assert.ok(played(log).some((s) => s.startsWith('char-da.')), 'auto-read played 大');
 assert.ok(played(log).some((s) => s.startsWith('word-da.')), 'auto-read played 大恐龙');
 console.log('✓ auto-read after first tap:', played(log).join(', '));
@@ -68,7 +71,7 @@ console.log('✓ interrupt: hint stopped, sentence played');
 // A missing recording falls back to Web Speech.
 await page.route('**/audio/word-xiao.*', (r) => r.fulfill({ status: 404, body: '' }));
 await page.getByLabel('下一张').click();
-await pause(4000);
+await pause(7000);
 const synth = await page.evaluate(() => window.__synthLog);
 assert.ok(synth.includes('小恐龙'), `fallback to Web Speech for missing file (got ${JSON.stringify(synth)})`);
 console.log('✓ missing file → Web Speech fallback:', synth.join(', '));
@@ -82,7 +85,10 @@ await page.reload();
 await pause(600);
 await page.evaluate(() => (window.__synthLog.length = 0));
 await page.getByText('大小与身体').first().click();
-await pause(2500);
+// Without a Chinese system voice the story "finishes" at once and the page moves on by itself.
+await page.getByLabel('开始认字').click({ timeout: 1500 }).catch(() => {});
+await page.waitForSelector('.big-hanzi');
+await pause(6000);
 log = await audioLog();
 assert.equal(played(log).length, 0, 'system mode plays no recordings');
 assert.ok((await page.evaluate(() => window.__synthLog)).includes('大'), 'system mode speaks via Web Speech');
@@ -95,6 +101,8 @@ await page.evaluate(() => {
 await page.reload();
 await pause(600);
 await page.getByText('大小与身体').first().click();
+await pause(1000);
+await page.getByLabel('开始认字').click();
 await pause(2000);
 assert.equal(played(await audioLog()).length, 0, 'mute plays no recordings');
 assert.deepEqual(await page.evaluate(() => window.__synthLog.filter(Boolean)), [], 'mute speaks nothing');

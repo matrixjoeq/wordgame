@@ -11,6 +11,7 @@ const played: SaveData = {
   stars: 42,
   voiceMode: 'system',
   showHints: true,
+  showCaptions: false,
   unlockAll: true,
   totalDraws: 7,
 };
