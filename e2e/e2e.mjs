@@ -177,7 +177,12 @@ for (let i = 0; i < 4; i++) { await phone.waitForTimeout(300); await phone.getBy
 await phone.getByRole('button', { name: '闯一闯' }).click();
 await phone.waitForTimeout(900);
 await phone.screenshot({ path: `${SHOTS}/10-phone-quiz.png` });
-for (let i = 0; i < 8; i++) { await phone.locator('.opt[data-ok]').click(); await phone.waitForTimeout(1500); }
+for (let i = 0; i < 8; i++) {
+  const count = await phone.locator('.page-count').innerText();
+  await phone.locator('.opt[data-ok]').click();
+  await phone.waitForFunction((c) => document.querySelector('.reward-title') || document.querySelector('.page-count')?.textContent !== c, count, { timeout: 8000 });
+  await phone.waitForTimeout(300);
+}
 await phone.locator('.flip-wrap').click();
 await phone.waitForTimeout(1800);
 await phone.screenshot({ path: `${SHOTS}/11-phone-reward.png`, fullPage: true });
