@@ -34,13 +34,23 @@ export const DEFAULT_SAVE: SaveData = {
   totalDraws: 0,
 };
 
+/** Card counts must be whole numbers of at least 1; anything else in an old or hand-edited save is dropped. */
+export function normalize(s: SaveData): SaveData {
+  const ownedCards: Record<string, number> = {};
+  for (const [id, n] of Object.entries(s.ownedCards ?? {})) {
+    const count = Math.floor(Number(n));
+    if (count >= 1) ownedCards[id] = count;
+  }
+  return { ...s, ownedCards };
+}
+
 function load(): SaveData {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { ...DEFAULT_SAVE };
     const parsed = JSON.parse(raw);
     if (parsed?.version !== 1) return { ...DEFAULT_SAVE };
-    return { ...DEFAULT_SAVE, ...parsed };
+    return normalize({ ...DEFAULT_SAVE, ...parsed });
   } catch {
     return { ...DEFAULT_SAVE };
   }
@@ -66,6 +76,15 @@ export function updateSave(fn: (s: SaveData) => SaveData) {
 export function resetSave() {
   const voiceMode = state.voiceMode;
   updateSave(() => ({ ...DEFAULT_SAVE, voiceMode }));
+}
+
+/** Levels become fresh (locked again, first clear again); cards, stars, draws, learned characters, review list and settings stay. */
+export function resetLevels(s: SaveData): SaveData {
+  return { ...s, completedLevels: [], learnedLevels: [] };
+}
+
+export function resetLevelProgress() {
+  updateSave(resetLevels);
 }
 
 export function useSave() {

@@ -16,7 +16,7 @@ npm test             # Vitest：出题/干扰项/句子无歧义/抽卡不重复
 ```
 
 端到端脚本在 `e2e/`（Playwright，需单独 `npm i playwright`，并先 `npx vite preview --port 4173`）：
-`node e2e/e2e.mjs <截图目录> <视频目录>`；`node e2e/audio.mjs` 检查配音文件加载（200）、真实播放、打断不重叠、首次点击后自动朗读、缺文件回退 Web Speech、系统/静音档。
+`node e2e/e2e.mjs <截图目录> <视频目录>`；`node e2e/audio.mjs` 检查配音文件加载（200）、真实播放、打断不重叠、首次点击后自动朗读、缺文件回退 Web Speech、系统/静音档。`node e2e/level-reset.mjs <截图目录>` 检查「仅重置关卡」保留卡牌与星星、重玩通关照样翻卡、图鉴显示「× N」。
 
 ### 重新生成配音
 

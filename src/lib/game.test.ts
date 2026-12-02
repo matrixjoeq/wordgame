@@ -156,6 +156,17 @@ describe('drawCard', () => {
     expect(RARITY_ORDER.indexOf(r.card.rarity)).toBeLessThan(floor);
   });
 
+  it('draws normally on a first clear once every card is owned, finale included', () => {
+    const all = Object.fromEntries(CARDS.map((c) => [c.id, 2]));
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 300; seed++) {
+      const r = drawCard(all, true, mulberry32(seed), FINALE_MIN_RARITY);
+      expect(r.duplicate).toBe(true);
+      seen.add(r.card.rarity);
+    }
+    expect(seen.has('common')).toBe(true);
+  });
+
   it('follows the rarity weights over 500 draws', () => {
     const counts: Record<string, number> = {};
     for (let i = 0; i < 500; i++) {

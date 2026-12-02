@@ -113,12 +113,14 @@ export function rollRarity(allowed: Rarity[], rnd = Math.random): Rarity {
 /**
  * guaranteeNew: draw only among cards not yet owned (used for a level's first clear).
  * minRarity: skip lower tiers while any eligible card at or above it is left (the finale's prize).
- * Otherwise any card can come up; duplicates convert to stars.
+ * Once every card is owned, both are ignored and it is a normal draw.
+ * Otherwise any card can come up; duplicates add to the card's count and convert to stars.
  */
 export function drawCard(owned: Record<string, number>, guaranteeNew: boolean, rnd = Math.random, minRarity: Rarity = 'common'): DrawResult {
-  const pool = guaranteeNew ? CARDS.filter((c) => !owned[c.id]) : CARDS;
-  const usable = pool.length ? pool : CARDS;
-  const floor = RARITY_ORDER.indexOf(minRarity);
+  const fresh = CARDS.filter((c) => !owned[c.id]);
+  const special = guaranteeNew && fresh.length > 0;
+  const usable = special ? fresh : CARDS;
+  const floor = special ? RARITY_ORDER.indexOf(minRarity) : 0;
   const premium = usable.filter((c) => RARITY_ORDER.indexOf(c.rarity) >= floor);
   const candidates = premium.length ? premium : usable;
   const tiers = RARITY_ORDER.filter((r) => candidates.some((c) => c.rarity === r));
