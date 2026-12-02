@@ -18,7 +18,7 @@ export type Rarity = 'common' | 'rare' | 'epic' | 'legendary' | 'hidden';
 export const CHARS: Record<string, Char> = {
   da: { id: 'da', hanzi: '大', pinyin: 'dà', word: '大恐龙', sentence: '大恐龙走路咚咚响。', memoryHint: '一个人张开双手双脚，变得好大好大！', isPictographic: true },
   xiao: { id: 'xiao', hanzi: '小', pinyin: 'xiǎo', word: '小恐龙', sentence: '小恐龙从蛋里钻出来。', memoryHint: '中间一竖，两边两点，像小小的水滴。', isPictographic: false },
-  ren: { id: 'ren', hanzi: '人', pinyin: 'rén', word: '人们', sentence: '一个人在和恐龙打招呼。', memoryHint: '像一个人迈开两条腿在走路。', isPictographic: true },
+  ren: { id: 'ren', hanzi: '人', pinyin: 'rén', word: '人们', sentence: '一个人在路上走呀走。', memoryHint: '像一个人迈开两条腿在走路。', isPictographic: true },
   kou: { id: 'kou', hanzi: '口', pinyin: 'kǒu', word: '张口', sentence: '霸王龙张口吃果子。', memoryHint: '方方的，像张开的嘴巴。', isPictographic: true },
   shou: { id: 'shou', hanzi: '手', pinyin: 'shǒu', word: '拍手', sentence: '伸出手和恐龙击个掌。', memoryHint: '像一只手，上面是手指，下面是手腕。', isPictographic: true },
 
@@ -34,8 +34,8 @@ export const CHARS: Record<string, Char> = {
   di: { id: 'di', hanzi: '地', pinyin: 'dì', word: '大地', sentence: '恐龙在大地上奔跑。', memoryHint: '左边是土，大地上到处都是泥土。', isPictographic: false },
   yun: { id: 'yun', hanzi: '云', pinyin: 'yún', word: '白云', sentence: '白云像软软的棉花糖。', memoryHint: '上面两横像天上飘着的云朵。', isPictographic: true },
 
-  ba: { id: 'ba', hanzi: '爸', pinyin: 'bà', word: '爸爸', sentence: '恐龙爸爸背着宝宝散步。', memoryHint: '上面是"父"字，爸爸就是父亲。', isPictographic: false },
-  ma: { id: 'ma', hanzi: '妈', pinyin: 'mā', word: '妈妈', sentence: '恐龙妈妈抱着恐龙蛋。', memoryHint: '左边是"女"，妈妈是女的。', isPictographic: false },
+  ba: { id: 'ba', hanzi: '爸', pinyin: 'bà', word: '爸爸', sentence: '恐龙爸爸留着黑胡子，系着红领带。', memoryHint: '上面是"父"字，爸爸就是父亲。', isPictographic: false },
+  ma: { id: 'ma', hanzi: '妈', pinyin: 'mā', word: '妈妈', sentence: '恐龙妈妈戴着蝴蝶结和项链。', memoryHint: '左边是"女"，妈妈是女的。', isPictographic: false },
   wo: { id: 'wo', hanzi: '我', pinyin: 'wǒ', word: '我们', sentence: '我是一只快乐的小恐龙。', memoryHint: '说"我"的时候，用手指指自己。', isPictographic: false },
   jia: { id: 'jia', hanzi: '家', pinyin: 'jiā', word: '回家', sentence: '天黑了，小恐龙回家啦。', memoryHint: '上面的宝盖头像屋顶，有屋顶才有家。', isPictographic: false },
   ni: { id: 'ni', hanzi: '你', pinyin: 'nǐ', word: '你好', sentence: '你好呀，一起做朋友吧！', memoryHint: '左边单人旁是一个人，"你"就是对面那个人。', isPictographic: false },
@@ -71,7 +71,7 @@ export const CHARS: Record<string, Char> = {
   tian2: { id: 'tian2', hanzi: '田', pinyin: 'tián', word: '田地', sentence: '爸爸在田里种菜。', memoryHint: '方方的田，中间一个十，把田分成四小块。', isPictographic: true },
 
   yi: { id: 'yi', hanzi: '一', pinyin: 'yī', word: '一个', sentence: '窝里只有一个大恐龙蛋。', memoryHint: '一根横线，就是一。', isPictographic: true },
-  er4: { id: 'er4', hanzi: '二', pinyin: 'èr', word: '第二', sentence: '第二只小恐龙也出来啦！', memoryHint: '两条横线，上面短，下面长，就是二。', isPictographic: true },
+  er4: { id: 'er4', hanzi: '二', pinyin: 'èr', word: '第二', sentence: '第二只小恐龙出来啦！', memoryHint: '两条横线，上面短，下面长，就是二。', isPictographic: true },
   san: { id: 'san', hanzi: '三', pinyin: 'sān', word: '三角龙', sentence: '三角龙头上有三只角。', memoryHint: '三条横线，就是三，中间那条最短。', isPictographic: true },
   si: { id: 'si', hanzi: '四', pinyin: 'sì', word: '四只脚', sentence: '大恐龙有四只脚。', memoryHint: '像一扇窗，四四方方有四个角。', isPictographic: false },
   wu: { id: 'wu', hanzi: '五', pinyin: 'wǔ', word: '五星', sentence: '天上亮起五颗星星。', memoryHint: '数一数一只手，正好五根手指。', isPictographic: false },

@@ -12,7 +12,7 @@ cd dist && python3 -m http.server 8080      # 打开 http://localhost:8080
 npm install
 npm run dev          # http://localhost:5173
 npm run build        # 产物在 dist/
-npm test             # Vitest：出题/干扰项/句子无歧义/抽卡不重复/500 次抽卡权重
+npm test             # Vitest：出题/干扰项/句子无歧义/看图选字盲评记录/抽卡不重复/500 次抽卡权重
 ```
 
 端到端脚本在 `e2e/`（Playwright，需单独 `npm i playwright`，并先 `npx vite preview --port 4173`）：
