@@ -4,7 +4,7 @@ import { CARDS } from '../content/cards';
 import { line } from '../content/lines';
 import { RECORDED_VOICE, pickVoice, speak, stopSpeaking, systemVoiceName } from '../lib/audio';
 import { shuffle } from '../lib/game';
-import { pendingWrong, resetSave, updateSave, useSave, type VoiceMode } from '../lib/save';
+import { pendingWrong, resetLevelProgress, resetSave, updateSave, useSave, type VoiceMode } from '../lib/save';
 import { CloseIcon, SpeakerIcon } from './icons';
 import { VOICE_LABEL } from './TopBar';
 
@@ -76,6 +76,7 @@ export function ParentModal({ focus, onClose }: { focus: Focus; onClose: () => v
   const save = useSave();
   const [ok, setOk] = useState(Date.now() - gatePassedAt < GATE_MS);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmLevels, setConfirmLevels] = useState(false);
   const char = focus.charId ? CHARS[focus.charId] : undefined;
   const level = focus.levelId ? levelById(focus.levelId) : undefined;
   const wrong = pendingWrong(save);
@@ -154,7 +155,7 @@ export function ParentModal({ focus, onClose }: { focus: Focus; onClose: () => v
                 <li>图片右下角喇叭：听短句；点大字：听单字；词语旁小喇叭：听词语；灯泡：听「记一记」。</li>
                 <li>图片左下角眼睛：遮住大字，让孩子看图猜一猜。</li>
                 <li>答错的字会进「错字复习站」，下次学习时也会先复习一遍。</li>
-                <li>每关第一次通关必得一张新恐龙卡（最后一关必得史诗或更稀有的卡）；重玩通关或用 10 颗星星可以再抽，抽到重复卡换 3 颗星星。</li>
+                <li>每关第一次通关必得一张新恐龙卡（最后一关必得史诗或更稀有的卡），卡已集齐时改为普通抽卡；重玩通关或用 10 颗星星可以再抽，抽到重复卡会在图鉴里累计张数（如「×2」），并换 3 颗星星。</li>
               </ul>
             </section>
 
@@ -178,9 +179,32 @@ export function ParentModal({ focus, onClose }: { focus: Focus; onClose: () => v
                 <input type="checkbox" checked={save.unlockAll} onChange={(e) => updateSave((s) => ({ ...s, unlockAll: e.target.checked }))} />
                 解锁全部已开放关卡（演示用）
               </label>
-              {!confirmReset ? (
-                <button className="btn danger" onClick={() => setConfirmReset(true)}>重置进度</button>
-              ) : (
+              {!confirmReset && !confirmLevels && (
+                <div className="reset-row">
+                  <button className="btn ghost" onClick={() => setConfirmLevels(true)}>仅重置关卡</button>
+                  <button className="btn danger" onClick={() => setConfirmReset(true)}>重置进度</button>
+                </div>
+              )}
+              {!confirmReset && !confirmLevels && (
+                <p className="muted small">「仅重置关卡」让所有关卡回到未通关，可以从第 1 关重新玩；恐龙卡、星星、认识的字和错字记录都会保留，重新通关照样翻卡。</p>
+              )}
+              {confirmLevels && (
+                <div className="confirm-row">
+                  <span>确定把所有关卡重置为未通关吗？恐龙卡和星星会保留。</span>
+                  <button
+                    className="btn danger"
+                    onClick={() => {
+                      resetLevelProgress();
+                      setConfirmLevels(false);
+                      onClose();
+                    }}
+                  >
+                    确定重置关卡
+                  </button>
+                  <button className="btn ghost" onClick={() => setConfirmLevels(false)}>取消</button>
+                </div>
+              )}
+              {confirmReset && (
                 <div className="confirm-row">
                   <span>确定清空所有进度、星星和恐龙卡吗？</span>
                   <button
