@@ -87,7 +87,7 @@ export function Reward({ levelId, correct, total, firstClear, go, onStar }: { le
           <h2>{result.card.name}</h2>
           <p className="trait">{result.card.trait}</p>
           {result.duplicate ? (
-            <div className="dup-note pop">这张已经有了，换成 {DUPLICATE_STARS} 颗星星 {'★'.repeat(DUPLICATE_STARS)}</div>
+            <div className="dup-note pop">这张已经有了（现在有 {save.ownedCards[result.card.id]} 张），换成 {DUPLICATE_STARS} 颗星星 {'★'.repeat(DUPLICATE_STARS)}</div>
           ) : (
             <div className="new-note pop">新朋友加入图鉴！</div>
           )}

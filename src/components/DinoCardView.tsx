@@ -7,14 +7,21 @@ export function DinoCardView({ card, big, count }: { card: DinoCard; big?: boole
   return (
     <div className={`dino-card r-${card.rarity} ${big ? 'big' : ''}`}>
       <span className="rarity-corner">{r.label} {'★'.repeat(r.stars)}</span>
-      {count && count > 1 ? <span className="count-corner">×{count}</span> : null}
       <DinoArt look={card.look} className="dino-card-art" />
       <div className="dino-card-plate">
-        <div className="dino-card-name">{card.name}</div>
+        <div className="dino-card-name">
+          {card.name}
+          <CardCount count={count} />
+        </div>
         <div className="dino-card-trait">{card.trait}</div>
       </div>
     </div>
   );
+}
+
+/** "× N" after a card's name, only once the child has more than one copy. */
+export function CardCount({ count }: { count?: number }) {
+  return count && count > 1 ? <span className="card-count">× {count}</span> : null;
 }
 
 export function CardBack({ big }: { big?: boolean }) {

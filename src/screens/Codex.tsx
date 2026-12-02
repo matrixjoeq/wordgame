@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CardBack, DinoCardView } from '../components/DinoCardView';
+import { CardBack, CardCount, DinoCardView } from '../components/DinoCardView';
 import { ArrowLeft, CloseIcon } from '../components/icons';
 import { CARDS, type DinoCard } from '../content/cards';
 import { RARITY_INFO, RARITY_ORDER, type Rarity } from '../content/content';
@@ -46,8 +46,11 @@ export function Codex({ go }: { go: Nav }) {
           const n = save.ownedCards[c.id];
           return n ? (
             <button key={c.id} className="codex-cell" onClick={() => { sfx('flip'); setOpen(c); speak(cardLine(c)); }}>
-              <DinoCardView card={c} count={n} />
-              <span className="cell-label">{c.name}</span>
+              <DinoCardView card={c} />
+              <span className="cell-label">
+                {c.name}
+                <CardCount count={n} />
+              </span>
             </button>
           ) : (
             <div key={c.id} className="codex-cell locked">
