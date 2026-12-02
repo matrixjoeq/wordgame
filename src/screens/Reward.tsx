@@ -3,8 +3,11 @@ import { CardBack, DinoCardView } from '../components/DinoCardView';
 import { Confetti } from '../components/Confetti';
 import { CARDS } from '../content/cards';
 import { LEVELS, RARITY_INFO, levelById } from '../content/content';
+import { Caption } from '../components/Caption';
 import { LINES, RARITY_LINES, cardLine, line } from '../content/lines';
+import { storyOf } from '../content/narration';
 import { preloadSpeech, sfx, speak, stopSpeaking } from '../lib/audio';
+import { narrate } from '../lib/narration';
 import { DUPLICATE_STARS, EXTRA_DRAW_COST, FINALE_MIN_RARITY, drawCard, type DrawResult } from '../lib/game';
 import { getSave, updateSave, useSave } from '../lib/save';
 import type { Nav } from '../App';
@@ -21,9 +24,13 @@ export function Reward({ levelId, correct, total, firstClear, go, onStar }: { le
 
   useEffect(() => {
     sfx('reveal');
-    const t = setTimeout(() => speak(line('levelClear'), line('tapCard')), 600);
+    let alive = true;
+    const t = setTimeout(async () => {
+      if ((await narrate(storyOf(levelId).outro)) && alive) speak(line('tapCard'));
+    }, 600);
     preloadSpeech([...Object.values(RARITY_LINES), ...LINES.newCard, ...LINES.duplicateCard]);
     return () => {
+      alive = false;
       clearTimeout(t);
       stopSpeaking();
     };
@@ -68,6 +75,11 @@ export function Reward({ levelId, correct, total, firstClear, go, onStar }: { le
       <p className="reward-sub">
         {result ? `答对 ${correct}/${total} 题` : '点一下，翻开看看抽到了谁'}
       </p>
+      {!result && (
+        <div className="reward-caption">
+          <Caption inline />
+        </div>
+      )}
 
       <div className="flip-wrap" key={drawNo} onClick={flip}>
         <div className={`flip-card ${result ? 'flipped' : ''} ${flipping ? 'shaking' : ''}`}>

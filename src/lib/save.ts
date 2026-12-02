@@ -14,6 +14,7 @@ export type SaveData = {
   stars: number;
   voiceMode: VoiceMode;
   showHints: boolean;
+  showCaptions: boolean;
   unlockAll: boolean;
   totalDraws: number;
 };
@@ -30,6 +31,7 @@ export const DEFAULT_SAVE: SaveData = {
   stars: 0,
   voiceMode: 'natural',
   showHints: false,
+  showCaptions: true,
   unlockAll: false,
   totalDraws: 0,
 };

@@ -5,11 +5,15 @@ import { CHARS } from '../content/content';
 import { LINES, callout, line } from '../content/lines';
 import { preloadSpeech, sfx, speak, stopSpeaking, useSpeaking } from '../lib/audio';
 import type { Question } from '../lib/game';
+import { narrate } from '../lib/narration';
 import { addUnique, updateSave } from '../lib/save';
+import { Caption } from './Caption';
 import { ArrowLeft, ArrowRight, SpeakerIcon } from './icons';
 import { Confetti } from './Confetti';
 
 export type QuizResult = { correct: number; total: number; wrongIds: string[] };
+/** Short guidance said before the first and before the last question. */
+export type QuizCues = { start?: string; last?: string };
 
 /** The first time a question is asked it gets a friendly lead-in; replays go straight to the point. */
 function promptFor(q: Question, intro: boolean) {
@@ -26,6 +30,7 @@ export function QuizRunner({
   onDone,
   onFocus,
   onStar,
+  cues,
 }: {
   questions: Question[];
   title: string;
@@ -33,6 +38,7 @@ export function QuizRunner({
   onDone: (r: QuizResult) => void;
   onFocus: (charId: string) => void;
   onStar: () => void;
+  cues?: QuizCues;
 }) {
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState<'answer' | 'correct' | 'relearn'>('answer');
@@ -45,14 +51,22 @@ export function QuizRunner({
 
   useEffect(() => {
     onFocus(q.answer);
-    const t = setTimeout(() => speak(...promptFor(q, true)), 350);
+    let alive = true;
+    const cue = idx === 0 ? cues?.start : idx === questions.length - 1 ? cues?.last : undefined;
+    const t = setTimeout(async () => {
+      if (cue && !(await narrate(cue))) return;
+      if (alive) speak(...promptFor(q, true));
+    }, 350);
     const nextQ = questions[idx + 1];
     if (nextQ) preloadSpeech(promptFor(nextQ, false));
-    return () => clearTimeout(t);
+    return () => {
+      alive = false;
+      clearTimeout(t);
+    };
   }, [idx]);
 
   useEffect(() => {
-    preloadSpeech([...LINES.praise, ...LINES.tryAgain, ...LINES.findChar, ...LINES.findInSentence, ...LINES.seeImage]);
+    preloadSpeech([...(cues?.start ? [cues.start] : []), ...(cues?.last ? [cues.last] : []), ...LINES.praise, ...LINES.tryAgain, ...LINES.findChar, ...LINES.findInSentence, ...LINES.seeImage]);
   }, []);
 
   const mounted = useRef(true);
@@ -146,6 +160,7 @@ export function QuizRunner({
           </div>
         )}
         {phase === 'correct' && <Confetti />}
+        <Caption />
         <button className={`scene-speaker ${speaking ? 'speaking' : ''}`} onClick={replay} aria-label="再听一次">
           <SpeakerIcon size={30} />
         </button>

@@ -1,11 +1,13 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ParentModal, type Focus } from './components/ParentModal';
 import { QuizRunner } from './components/QuizRunner';
 import { TopBar } from './components/TopBar';
 import { levelById } from './content/content';
+import { LINES, line } from './content/lines';
+import { storyOf } from './content/narration';
 import { buildQuiz } from './lib/game';
 import { addUnique, getSave, updateSave } from './lib/save';
-import { stopSpeaking } from './lib/audio';
+import { preloadSpeech, stopSpeaking } from './lib/audio';
 import { Codex } from './screens/Codex';
 import { Home } from './screens/Home';
 import { Learn } from './screens/Learn';
@@ -25,9 +27,12 @@ export type Nav = (s: Screen) => void;
 function LevelQuiz({ levelId, go, onFocus, onStar }: { levelId: number; go: Nav; onFocus: (id: string) => void; onStar: () => void }) {
   const level = levelById(levelId)!;
   const questions = useMemo(() => buildQuiz(level.charIds), [level]);
+  const cues = useMemo(() => ({ start: line('quizStart'), last: line('lastQuestion') }), [level]);
+  useEffect(() => preloadSpeech([storyOf(levelId).outro, ...LINES.tapCard]), [levelId]);
   return (
     <QuizRunner
       questions={questions}
+      cues={cues}
       title={`第${level.id}关 · ${level.title}`}
       onExit={() => go({ name: 'home' })}
       onFocus={onFocus}

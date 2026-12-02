@@ -26,6 +26,7 @@ await page.waitForTimeout(700);
 const rows = [];
 for (const { id, name, chars } of LEVELS) {
   await page.getByText(name).first().click();
+  await page.getByLabel('开始认字').click();
   const cells = [];
   for (let i = 0; i < chars.length; i++) {
     await page.waitForTimeout(500);

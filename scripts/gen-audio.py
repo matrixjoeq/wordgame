@@ -37,6 +37,7 @@ RATE = {
     "hint": "-12%",
     "card": "-10%",
     "prompt": "-5%",
+    "story": "-10%",
 }
 PITCH = "+0Hz"
 LEAD_S, TAIL_S = 0.04, 0.18

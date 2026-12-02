@@ -1,8 +1,9 @@
 import { CARDS, type DinoCard } from './cards';
 import { CHARS, type Char, type Rarity } from './content';
+import { STORIES } from './narration';
 
 /**
- * Every phrase the game says out loud lives here (or comes from CHARS / CARDS),
+ * Every phrase the game says out loud lives here (or comes from CHARS / CARDS / STORIES),
  * so `scripts/gen-audio.py` can pre-record all of it. After editing any text,
  * re-run `npm run gen:audio`; a unit test fails if a line has no recording.
  */
@@ -15,7 +16,9 @@ export const LINES = {
   // Kept short: the next question waits until praise finishes.
   praise: ['真棒！', '答对啦！', '哇，一下就找到了！', '对啦，就是它！', '好眼力！', '你真厉害！', '没错没错！', '太棒啦！'],
   tryAgain: ['没关系，我们再看一看。', '差一点点哦，一起再认识它一次。', '不要紧，我们来看看正确的字。', '嗯，不是这个哦，我们一起看看。'],
-  levelClear: ['通关啦！你真棒！', '耶，通关啦！', '太厉害了，通关啦！'],
+  reviewCard: ['这个字我们以前见过，再来认一认。', '老朋友又来啦，还记得它吗？'],
+  quizStart: ['闯一闯开始啦！竖起耳朵，睁大眼睛。', '准备好了吗？我们出发！'],
+  lastQuestion: ['最后一题啦，加油！'],
   tapCard: ['快点一下卡片，看看是哪只恐龙？', '点一点卡片，看看谁来啦？', '翻开卡片，看看抽到了谁！'],
   newCard: ['新朋友加入图鉴啦！', '欢迎新朋友，它住进图鉴啦！'],
   duplicateCard: ['这张你已经有啦，送你三颗星星！', '又是它呀！换成三颗星星送给你！'],
@@ -49,7 +52,7 @@ export function line(group: LineGroup, rnd = Math.random): string {
 export const callout = (c: Char) => `${c.word}的${c.hanzi}`;
 export const cardLine = (card: DinoCard) => `${card.name}，${card.trait}！`;
 
-export type LineKind = 'char' | 'word' | 'sentence' | 'hint' | 'callout' | 'card' | 'prompt';
+export type LineKind = 'char' | 'word' | 'sentence' | 'hint' | 'callout' | 'card' | 'prompt' | 'story';
 export type SpokenLine = { id: string; kind: LineKind; text: string };
 
 export function allSpokenLines(): SpokenLine[] {
@@ -61,6 +64,14 @@ export function allSpokenLines(): SpokenLine[] {
       { id: `callout-${c.id}`, kind: 'callout', text: callout(c) },
       { id: `sentence-${c.id}`, kind: 'sentence', text: c.sentence },
       { id: `hint-${c.id}`, kind: 'hint', text: c.memoryHint },
+    );
+  }
+  for (const [levelId, s] of Object.entries(STORIES)) {
+    out.push({ id: `story-${levelId}-intro`, kind: 'story', text: s.intro });
+    for (const [charId, text] of Object.entries(s.chars)) out.push({ id: `story-${levelId}-${charId}`, kind: 'story', text });
+    out.push(
+      { id: `story-${levelId}-to-quiz`, kind: 'story', text: s.toQuiz },
+      { id: `story-${levelId}-outro`, kind: 'story', text: s.outro },
     );
   }
   for (const card of CARDS) out.push({ id: `card-${card.id}`, kind: 'card', text: cardLine(card) });

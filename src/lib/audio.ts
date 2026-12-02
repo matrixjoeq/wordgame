@@ -151,23 +151,31 @@ async function speakOne(text: string, myToken: number) {
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Speak a sequence of phrases; any new call interrupts the previous one. */
-export async function speak(...texts: string[]) {
+/**
+ * Speak a sequence of phrases; any new call interrupts the previous one.
+ * Resolves true if the sequence ran to the end (or the voice is muted), false if something else took over.
+ */
+export async function speak(...texts: string[]): Promise<boolean> {
   const my = ++token;
   stopRecording();
   synth?.cancel();
   if (getSave().voiceMode === 'mute') {
     setSpeaking(false);
-    return;
+    return true;
   }
   setSpeaking(true);
   for (const [i, t] of texts.entries()) {
-    if (my !== token) return;
+    if (my !== token) return false;
     await speakOne(t, my);
     if (i < texts.length - 1) await wait(220);
   }
-  if (my === token) setSpeaking(false);
+  if (my !== token) return false;
+  setSpeaking(false);
+  return true;
 }
+
+/** Changes whenever speech is started or stopped, so callers can tell whether anything took over meanwhile. */
+export const speechEpoch = () => token;
 
 export function stopSpeaking() {
   token++;

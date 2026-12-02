@@ -54,11 +54,12 @@ log('level-only reset: levels relocked, cards/stars/known chars kept');
 
 // Replay level 1: it counts as a first clear again and still flips a new card.
 await page.getByText('大小与身体').first().click();
+await page.getByLabel('开始认字').click();
 for (let i = 0; i < 4; i++) {
   await pause(250);
   await page.getByLabel('下一张').click();
 }
-await page.getByText('闯一闯').click();
+await page.getByRole('button', { name: '闯一闯' }).click();
 for (let i = 0; i < 8; i++) {
   await pause(700);
   await page.locator('.opt[data-ok]').click();

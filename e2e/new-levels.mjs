@@ -24,6 +24,7 @@ const save = (s) => page.evaluate((s) => localStorage.setItem('dino-literacy-sav
 
 async function playLevel(id, title, shotPrefix) {
   await page.getByText(title).first().click();
+  await page.getByLabel('开始认字').click();
   await pause(1200);
   const learned = [];
   for (let i = 0; i < 5; i++) {
@@ -31,7 +32,7 @@ async function playLevel(id, title, shotPrefix) {
     if (i === 0) await page.screenshot({ path: `${SHOTS}/${shotPrefix}-learn.png` });
     if (i < 4) { await page.getByLabel('下一张').click(); await pause(700); }
   }
-  await page.getByText('闯一闯').click();
+  await page.getByRole('button', { name: '闯一闯' }).click();
   await pause(1200);
   const asked = [];
   for (let q = 0; q < 8; q++) {
@@ -74,7 +75,7 @@ assert.ok(await page.locator('.new-note').count(), 'first clear gives a new card
 log('level 5 played:', l5.asked.join(' '));
 await page.getByText('下一关').click();
 await pause(1200);
-assert.equal(await page.locator('.big-hanzi').innerText(), '雨', '下一关 opens level 6');
+assert.equal(await page.locator('.story-page .story-char').first().innerText(), '雨', '下一关 opens the level 6 story page');
 await page.getByText('返回地图').click();
 await pause(800);
 assert.equal(await page.locator('.level-card.locked').count(), 4, 'level 6 unlocked by clearing level 5');
