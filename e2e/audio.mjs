@@ -3,6 +3,7 @@
 // Usage: npx vite preview --port 4173 & node e2e/audio.mjs
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { audioProbe, endedClips as played } from './audio-probe.mjs';
 
 const URL = process.env.URL || 'http://localhost:4173/';
 const browser = await chromium.launch({ executablePath: '/usr/local/bin/google-chrome' });
@@ -14,32 +15,12 @@ page.on('pageerror', (e) => errors.push(String(e)));
 const audioResponses = [];
 page.on('response', (r) => r.url().includes('/audio/') && audioResponses.push({ url: r.url().split('/audio/')[1], status: r.status() }));
 
-await page.addInitScript(() => {
-  const log = (window.__audioLog = []);
-  window.__synthLog = [];
-  const origPlay = HTMLMediaElement.prototype.play;
-  HTMLMediaElement.prototype.play = function () {
-    if (!this.__instrumented) {
-      this.__instrumented = true;
-      window.__players = (window.__players ?? 0) + 1;
-      for (const ev of ['playing', 'ended', 'pause', 'error']) {
-        this.addEventListener(ev, () => log.push({ ev, src: this.currentSrc.split('/audio/')[1], t: performance.now() }));
-      }
-    }
-    return origPlay.call(this);
-  };
-  if (window.speechSynthesis) {
-    const orig = speechSynthesis.speak.bind(speechSynthesis);
-    speechSynthesis.speak = (u) => {
-      window.__synthLog.push(u.text);
-      orig(u);
-    };
-  }
-});
+await page.addInitScript(audioProbe);
+// Clips are fetched ahead of time, so the missing recording checked below must be missing from the start.
+await page.route('**/audio/word-xiao.*', (r) => r.fulfill({ status: 404, body: '' }));
 
 const pause = (ms) => page.waitForTimeout(ms);
-const audioLog = () => page.evaluate(() => window.__audioLog);
-const played = (log) => log.filter((e) => e.ev === 'ended' && e.src !== 'silence.mp3').map((e) => e.src);
+const audioLog = () => page.evaluate(() => window.__audio);
 
 await page.goto(URL);
 await page.evaluate(() => localStorage.clear());
@@ -63,16 +44,15 @@ await pause(300);
 await page.getByLabel('听短句').click();
 await pause(4000);
 log = await audioLog();
-assert.equal(await page.evaluate(() => window.__players), 1, 'all speech goes through one media element, so clips cannot overlap');
+assert.equal(await page.evaluate(() => window.__maxConcurrent), 1, 'a new clip always stops the previous one, so clips never overlap');
 assert.ok(played(log).some((s) => s.startsWith('sentence-da.')), 'sentence played to the end');
 assert.ok(!played(log).some((s) => s.startsWith('hint-da.')), 'interrupted hint did not finish');
 console.log('✓ interrupt: hint stopped, sentence played');
 
 // A missing recording falls back to Web Speech.
-await page.route('**/audio/word-xiao.*', (r) => r.fulfill({ status: 404, body: '' }));
 await page.getByLabel('下一张').click();
 await pause(7000);
-const synth = await page.evaluate(() => window.__synthLog);
+const synth = await page.evaluate(() => window.__synth);
 assert.ok(synth.includes('小恐龙'), `fallback to Web Speech for missing file (got ${JSON.stringify(synth)})`);
 console.log('✓ missing file → Web Speech fallback:', synth.join(', '));
 
@@ -83,7 +63,7 @@ await page.evaluate(() => {
 });
 await page.reload();
 await pause(600);
-await page.evaluate(() => (window.__synthLog.length = 0));
+await page.evaluate(() => (window.__synth.length = 0));
 await page.getByText('大小与身体').first().click();
 // Without a Chinese system voice the story "finishes" at once and the page moves on by itself.
 await page.getByLabel('开始认字').click({ timeout: 1500 }).catch(() => {});
@@ -91,7 +71,7 @@ await page.waitForSelector('.big-hanzi');
 await pause(6000);
 log = await audioLog();
 assert.equal(played(log).length, 0, 'system mode plays no recordings');
-assert.ok((await page.evaluate(() => window.__synthLog)).includes('大'), 'system mode speaks via Web Speech');
+assert.ok((await page.evaluate(() => window.__synth)).includes('大'), 'system mode speaks via Web Speech');
 console.log('✓ system mode → Web Speech only');
 
 await page.evaluate(() => {
@@ -105,7 +85,7 @@ await pause(1000);
 await page.getByLabel('开始认字').click();
 await pause(2000);
 assert.equal(played(await audioLog()).length, 0, 'mute plays no recordings');
-assert.deepEqual(await page.evaluate(() => window.__synthLog.filter(Boolean)), [], 'mute speaks nothing');
+assert.deepEqual(await page.evaluate(() => window.__synth.filter(Boolean)), [], 'mute speaks nothing');
 console.log('✓ mute → silent');
 
 const bad = audioResponses.filter((r) => r.status !== 200 && r.status !== 206 && r.status !== 304 && !r.url.startsWith('word-xiao.'));

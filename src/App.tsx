@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ParentModal, type Focus } from './components/ParentModal';
 import { QuizRunner } from './components/QuizRunner';
+import { TapToHear } from './components/TapToHear';
 import { TopBar } from './components/TopBar';
 import { levelById } from './content/content';
 import { LINES, line } from './content/lines';
@@ -75,6 +76,7 @@ export default function App() {
         {screen.name === 'codex' && <Codex go={go} />}
         {screen.name === 'review' && <Review go={go} onFocus={onFocus} onStar={onStar} />}
       </main>
+      <TapToHear />
       {parentOpen && <ParentModal focus={focus} onClose={() => setParentOpen(false)} />}
     </div>
   );
