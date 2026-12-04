@@ -4,6 +4,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
+import { audioProbe } from './audio-probe.mjs';
 
 const URL = process.env.URL || 'http://localhost:4173/';
 const SHOTS = process.argv[2] || '/tmp/narration';
@@ -19,25 +20,7 @@ async function open(save, video = false) {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && !m.text().includes('404') && errors.push(m.text()));
-  await page.addInitScript(() => {
-    window.__audio = [];
-    window.__synth = [];
-    const origPlay = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function () {
-      if (!this.__instrumented) {
-        this.__instrumented = true;
-        for (const ev of ['playing', 'ended']) this.addEventListener(ev, () => window.__audio.push({ ev, src: this.currentSrc.split('/audio/')[1] }));
-      }
-      return origPlay.call(this);
-    };
-    if (window.speechSynthesis) {
-      const orig = speechSynthesis.speak.bind(speechSynthesis);
-      speechSynthesis.speak = (u) => {
-        window.__synth.push(u.text);
-        orig(u);
-      };
-    }
-  });
+  await page.addInitScript(audioProbe);
   await page.goto(URL);
   await page.evaluate((s) => localStorage.setItem('dino-literacy-save', JSON.stringify({ version: 1, ...s })), save);
   await page.reload();
